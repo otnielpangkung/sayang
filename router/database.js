@@ -1,8 +1,11 @@
 const router = require('express').Router();
 const controller = require('../controller/database');
+const { staffMiddleware } = require('../middleware/roleMiddleware');
+router.use(staffMiddleware);
 router.use(require('../middleware/budgetMasterReadOnly'));
 
 router.get('/realization-tree', controller.getRealizationTree);
+router.get('/budget-tree', require('../controller/budgetRevision').budgetTree);
 router.get('/outputs', controller.getOutput);
 router.post('/outputs', controller.addOutput);
 router.put('/outputs/:id', controller.editOutput);

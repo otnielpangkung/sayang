@@ -1,8 +1,10 @@
 const router = require('express').Router();
 const controller = require('../controller/userController');
+const { adminMiddleware, superAdminMiddleware } = require('../middleware/roleMiddleware');
+router.use(['/users', '/divisions'], adminMiddleware);
 
 router.get('/users', controller.getAllUsers);
-router.post('/users', controller.addUser);
+router.post('/users', superAdminMiddleware, controller.addUser);
 router.get('/users/:id', controller.getOneUser);
 
 router.get('/divisions', controller.getAllDivision);

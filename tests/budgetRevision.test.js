@@ -43,14 +43,16 @@ const record = { id: 1, status: 'draft', version: 1, before: base(), after: base
 let used = false;
 const windowState = { isOpen: true, async update(values) { Object.assign(this, values); } };
 const writes = [];
+let historyOptions;
 const fake = {
-    Sequelize: { Op: { in: Symbol('in') }, Transaction: { ISOLATION_LEVELS: { SERIALIZABLE: 'SERIALIZABLE' } } },
+    Sequelize: { Op: { in: Symbol('in'), gte: Symbol('gte'), lt: Symbol('lt') }, Transaction: { ISOLATION_LEVELS: { SERIALIZABLE: 'SERIALIZABLE' } } },
     sequelize: { transaction: async (_, callback) => callback({ LOCK: { UPDATE: 'UPDATE' } }) },
-    BudgetRevision: { findByPk: async () => record },
+    BudgetRevision: { findByPk: async () => record, max: async () => 2, findOne: async () => record,
+        findAndCountAll: async options => { historyOptions = options; return { rows: [], count: 0 }; } },
     BudgetRevisionWindow: { findByPk: async () => windowState },
     SubInvoice: { findOne: async () => used ? { id: 1 } : null },
     PersonalCost: { findOne: async () => null },
-    Account: { count: async () => 1 }
+    Account: { count: async () => 1, findAll: async () => [{ id: 1, code: '521111', name: 'Akun lama' }] }
 };
 for (const entity of entities) fake[entity] = {
     findAll: async () => base()[entity],
@@ -61,9 +63,9 @@ for (const entity of entities) fake[entity] = {
 require.cache[modelPath] = { id: modelPath, filename: modelPath, loaded: true, exports: fake };
 const controller = require('../controller/budgetRevision');
 if (original) require.cache[modelPath] = original; else delete require.cache[modelPath];
-async function call(handler, body, role = 'operator') {
+async function call(handler, body, role = 'operator', query = {}) {
     let status, payload;
-    await handler({ params: { id: '1' }, body, user: { id: 1, role }, method: 'POST' }, { status(value) { status = value; return this; }, json(value) { payload = value; } });
+    await handler({ params: { id: '1', number: '3' }, query, body, user: { id: 1, role }, method: 'POST' }, { status(value) { status = value; return this; }, json(value) { payload = value; } });
     return { status, payload };
 }
 test('save menolak hapus induk yang memiliki realisasi dan tidak menulis master', async () => {
@@ -97,6 +99,11 @@ test('apply memetakan ID sementara menjadi ID master dan menutup draft', async (
     assert.equal(result.status, 200);
     assert.equal(writes[1].values.SubKomponenId, 100);
     assert.equal(record.status, 'applied');
+    assert.equal(record.applicationNumber, 3);
+    assert.equal(record.idMapping.Item[-2], 100);
+    assert.equal(record.appliedSnapshot.Item[1].id, 100);
+    assert.equal(record.appliedSnapshot.Item[1].SubKomponenId, 100);
+    assert.equal(record.accountSnapshot[0].name, 'Akun lama');
     assert.equal((await call(controller.apply, { version: 2 })).status, 409);
 });
 test('masa revisi tertutup menolak create/save/apply tanpa mengubah draft atau master', async () => {
@@ -138,4 +145,27 @@ test('endpoint master hanya mengizinkan pembacaan', () => {
     let passed = false;
     guard({ method: 'GET' }, {}, () => { passed = true; });
     assert.equal(passed, true);
+});
+test('riwayat memfilter Maret berdasarkan waktu penerapan UTC+08 dan membatasi halaman', async () => {
+    assert.equal((await call(controller.history, {}, 'staff', { year: '2026', month: '3', page: '2', limit: '10' })).status, 200);
+    assert.equal(historyOptions.where.status, 'applied');
+    assert.equal(historyOptions.limit, 10);
+    assert.equal(historyOptions.offset, 10);
+    assert.deepEqual(historyOptions.order, [['applicationNumber', 'DESC']]);
+    assert.equal(historyOptions.where.appliedAt[fake.Sequelize.Op.gte].toISOString(), '2026-02-28T16:00:00.000Z');
+    assert.equal(historyOptions.where.appliedAt[fake.Sequelize.Op.lt].toISOString(), '2026-03-31T16:00:00.000Z');
+});
+test('riwayat menolak filter bulan tanpa tahun dan angka tidak valid', async () => {
+    for (const query of [{ month: '3' }, { year: '2026', month: '13' }, { page: '0' }, { limit: '101' }, { year: 'abc' }]) {
+        assert.equal((await call(controller.history, {}, 'staff', query)).status, 400);
+    }
+});
+test('anggaran historis menggunakan snapshot ID master dan nama akun saat apply', async () => {
+    const result = await call(controller.historicalBudget, {}, 'staff', { year: '2026' });
+    assert.equal(result.status, 200);
+    const subcomponents = result.payload.data.budget.outputs[0].children[0].children[0].children;
+    const newItem = subcomponents.find(row => row.id === 100).children[0].children[0];
+    assert.equal(newItem.id, 100);
+    assert.equal(result.payload.data.budget.totalAmount, '1020');
+    assert.equal(subcomponents[0].children[0].name, 'Akun lama');
 });

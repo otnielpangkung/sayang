@@ -1,6 +1,8 @@
 # Revisi anggaran
 
-Jalankan `npm run db:migrate` sebelum memakai endpoint baru. Semua endpoint memerlukan autentikasi yang sama dengan CRUD master (Bearer token atau access_token). Hak akses mengikuti CRUD master saat ini.
+API tabel anggaran dan riwayat penerapan dijelaskan di [budget-tree-history.md](budget-tree-history.md). Pemetaan ID dari apply kini disimpan permanen bersama snapshot historis.
+
+Jalankan `npm run db:migrate` sebelum memakai endpoint baru. Semua endpoint memerlukan autentikasi (Bearer token atau access_token). Role minimum: staff untuk membaca, operator untuk membuat/menyimpan/membatalkan draft, admin untuk apply dan membuka/menutup masa revisi. Role lebih tinggi memperoleh akses role di bawahnya.
 
 Revisi menyimpan snapshot seluruh master Output, SubOutput, Komponen, SubKomponen, dan Item, lintas tahun. Account tetap berupa referensi master. Draft tidak mengubah master. Endpoint pembacaan master tetap tersedia; endpoint tambah/ubah/hapus langsung di `/database` sekarang ditolak (409), termasuk saat masa revisi dibuka. Frontend harus memakai draft lalu apply. Jika master berubah sejak draft dibuat (misalnya lewat revisi lain), penerapan ditolak (409) dan revisi harus dibuat ulang dari master terbaru.
 

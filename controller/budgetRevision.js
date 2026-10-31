@@ -1,6 +1,7 @@
 'use strict';
 const db = require('../models');
 const { fields, entities, diff, mutate, fail } = require('../services/budgetDraft');
+const { buildTree, resolveSnapshot } = require('../services/budgetTree');
 
 async function snapshot(transaction) {
     const result = {};
@@ -79,7 +80,7 @@ function editable(req, record) {
     if (record.status !== 'draft') fail('Revisi sudah diterapkan atau dibatalkan', 409);
     if (req.body?.version !== record.version) fail('Versi draft berubah; muat ulang revisi', 409);
 }
-exports.list = endpoint(() => db.BudgetRevision.findAll({ attributes: ['id', 'title', 'status', 'version', 'createdBy', 'appliedBy', 'appliedAt', 'createdAt', 'updatedAt'], order: [['id', 'DESC']], limit: 100 }));
+exports.list = endpoint(() => db.BudgetRevision.findAll({ attributes: ['id', 'title', 'status', 'version', 'createdBy', 'appliedBy', 'appliedAt', 'applicationNumber', 'createdAt', 'updatedAt'], order: [['id', 'DESC']], limit: 100 }));
 exports.get = endpoint(req => transact(async transaction => present(await revision(req, transaction))));
 exports.create = endpoint(req => transact(async transaction => {
     await requireOpen(transaction);
@@ -130,6 +131,56 @@ exports.apply = endpoint(req => transact(async transaction => {
         const ids = changes.filter(change => change.entity === entity && change.action === 'delete').map(change => change.id);
         if (ids.length) await db[entity].destroy({ where: { id: { [db.Sequelize.Op.in]: ids } }, transaction });
     }
-    await record.update({ status: 'applied', appliedBy: req.user.id, appliedAt: new Date(), version: record.version + 1 }, { transaction });
+    const lastNumber = await db.BudgetRevision.max('applicationNumber', { transaction });
+    const accountSnapshot = await db.Account.findAll({ attributes: ['id', 'code', 'name'], raw: true, transaction });
+    await record.update({ status: 'applied', appliedBy: req.user.id, appliedAt: new Date(), version: record.version + 1,
+        applicationNumber: (lastNumber || 0) + 1, idMapping: mapping,
+        appliedSnapshot: resolveSnapshot(record.after, mapping), accountSnapshot }, { transaction });
     return { ...present(record), idMapping: mapping };
+}));
+
+function validYear(value) {
+    if (value !== undefined && !/^[1-9]\d{3}$/.test(String(value))) fail('year harus empat digit');
+    return value;
+}
+function positive(value, fallback, max = Number.MAX_SAFE_INTEGER) {
+    if (value === undefined) return fallback;
+    if (!/^\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value)) || Number(value) < 1 || Number(value) > max) fail('Parameter angka tidak valid');
+    return Number(value);
+}
+exports.budgetTree = endpoint(req => transact(async transaction => {
+    const year = validYear(req.query.year);
+    const data = await snapshot(transaction);
+    const accounts = await db.Account.findAll({ attributes: ['id', 'code', 'name'], raw: true, transaction });
+    return buildTree(data, accounts, year);
+}));
+exports.history = endpoint(async req => {
+    const query = req.query, year = validYear(query.year);
+    const month = positive(query.month, undefined, 12);
+    if (month && !year) fail('year wajib untuk filter month');
+    const page = positive(query.page, 1), limit = positive(query.limit, 20, 100);
+    const where = { status: 'applied' };
+    if (query.applicationNumber !== undefined) where.applicationNumber = positive(query.applicationNumber);
+    if (year) {
+        const startMonth = month || 1;
+        const start = new Date(`${year}-${String(startMonth).padStart(2, '0')}-01T00:00:00+08:00`);
+        // Batas waktu dihitung dari awal bulan lokal, bukan hari terakhir bulan UTC.
+        const endMonth = month ? (month === 12 ? 1 : month + 1) : 1;
+        const endYear = Number(year) + (!month || month === 12 ? 1 : 0);
+        const until = new Date(`${endYear}-${String(endMonth).padStart(2, '0')}-01T00:00:00+08:00`);
+        where.appliedAt = { [db.Sequelize.Op.gte]: start, [db.Sequelize.Op.lt]: until };
+    }
+    const result = await db.BudgetRevision.findAndCountAll({ where, attributes: ['id', 'title', 'applicationNumber', 'appliedAt', 'appliedBy'], order: [['applicationNumber', 'DESC']], limit, offset: (page - 1) * limit });
+    return { rows: result.rows, total: result.count, page, limit };
+});
+exports.historicalBudget = endpoint(req => transact(async transaction => {
+    const number = positive(req.params.number);
+    const year = validYear(req.query.year);
+    const record = await db.BudgetRevision.findOne({ where: { status: 'applied', applicationNumber: number }, transaction });
+    if (!record) fail('Penerapan revisi tidak ditemukan', 404);
+    const data = record.appliedSnapshot || (record.idMapping ? resolveSnapshot(record.after, record.idMapping) : record.after);
+    if (entities.some(type => data[type].some(row => row.id < 0))) fail('Revisi lama belum menyimpan pemetaan ID; snapshot historis lengkap tidak tersedia', 409);
+    return { revisionId: record.id, applicationNumber: number, appliedAt: record.appliedAt,
+        accountNamesAvailable: !!record.accountSnapshot,
+        budget: buildTree(data, record.accountSnapshot || [], year) };
 }));

@@ -6,6 +6,10 @@ module.exports = (sequelize, DataTypes) => sequelize.define('BudgetRevision', {
     createdBy: { type: DataTypes.INTEGER, allowNull: false },
     appliedBy: DataTypes.INTEGER,
     appliedAt: DataTypes.DATE,
+    applicationNumber: { type: DataTypes.INTEGER, unique: true },
+    idMapping: DataTypes.JSON,
+    appliedSnapshot: DataTypes.JSON,
+    accountSnapshot: DataTypes.JSON,
     before: { type: DataTypes.JSON, allowNull: false },
     after: { type: DataTypes.JSON, allowNull: false }
 });

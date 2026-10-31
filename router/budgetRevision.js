@@ -1,13 +1,16 @@
 const router = require('express').Router();
 const controller = require('../controller/budgetRevision');
-// Mengikuti autentikasi router utama; hak akses sama dengan CRUD master.
+const { staffMiddleware, operatorMiddleware, adminMiddleware } = require('../middleware/roleMiddleware');
+router.use(staffMiddleware);
+router.get('/history', controller.history);
+router.get('/history/:number/budget', controller.historicalBudget);
 router.get('/window', controller.windowStatus);
-router.post('/window/open', controller.openWindow);
-router.post('/window/close', controller.closeWindow);
+router.post('/window/open', adminMiddleware, controller.openWindow);
+router.post('/window/close', adminMiddleware, controller.closeWindow);
 router.get('/', controller.list);
-router.post('/', controller.create);
+router.post('/', operatorMiddleware, controller.create);
 router.get('/:id', controller.get);
-router.put('/:id', controller.save);
-router.post('/:id/apply', controller.apply);
-router.post('/:id/cancel', controller.cancel);
+router.put('/:id', operatorMiddleware, controller.save);
+router.post('/:id/apply', adminMiddleware, controller.apply);
+router.post('/:id/cancel', operatorMiddleware, controller.cancel);
 module.exports = router;

@@ -12,7 +12,9 @@ const roleLevel = {
 const authorize = (minimumRole) => {
   return (req, res, next) => {
     try {
-      const { access_token } = req.headers;
+      const authorization = req.get('authorization');
+      const bearer = authorization && /^Bearer\s+(\S+)$/i.exec(authorization);
+      const access_token = bearer ? bearer[1] : req.get('access_token');
 
       if (!access_token) {
         return res.status(401).json({
@@ -22,7 +24,7 @@ const authorize = (minimumRole) => {
 
       const decoded = cekToken(access_token);
 
-      if (!decoded) {
+      if (!decoded || typeof decoded !== 'object' || !decoded.id) {
         return res.status(401).json({
           msg: 'Token tidak valid'
         });
