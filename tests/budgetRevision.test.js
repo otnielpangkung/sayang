@@ -1,0 +1,141 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { entities, mutate, diff } = require('../services/budgetDraft');
+const base = () => ({
+    Output: [{ id: 1, name: 'Output', year: '2026' }],
+    SubOutput: [{ id: 2, name: 'Sub', OutputId: 1 }],
+    Komponen: [{ id: 3, name: 'Komponen', OutputId: 1, SubOutputId: 2 }],
+    SubKomponen: [{ id: 4, name: 'Subkomponen', OutputId: 1, SubOutputId: 2, KomponenId: 3 }],
+    Item: [{ id: 5, name: 'Item', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: 4, amount: '1000', AccountId: 1 }]
+});
+test('draft pagu tidak mengubah snapshot awal dan menampilkan before/after', () => {
+    const before = base();
+    const after = mutate(before, [{ entity: 'Item', action: 'update', id: 5, data: { amount: '2000' } }]);
+    assert.equal(before.Item[0].amount, '1000');
+    assert.deepEqual(diff(before, after)[0].changedFields, ['amount']);
+    assert.equal(diff(before, after)[0].after.amount, '2000');
+});
+test('hapus induk menghapus semua turunan termasuk item berelasi langsung', () => {
+    const before = base();
+    before.Item.push({ id: 6, name: 'Langsung', OutputId: 1, amount: '10' });
+    const after = mutate(before, [{ entity: 'Output', action: 'delete', id: 1 }]);
+    for (const entity of entities) assert.equal(after[entity].length, 0);
+    assert.equal(diff(before, after).length, 6);
+});
+test('ID sementara dan jumlah BIGINT tetap presisi', () => {
+    const after = mutate(base(), [
+        { entity: 'SubKomponen', action: 'add', id: -1, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3 } },
+        { entity: 'Item', action: 'add', id: -2, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: -1, amount: '9007199254740993' } }
+    ]);
+    assert.equal(after.Item[1].amount, '9007199254740993');
+    assert.equal(after.Item[1].SubKomponenId, -1);
+});
+test('menolak hierarki tidak konsisten dan pagu tidak valid', () => {
+    for (const data of [{ SubOutputId: 999 }, { amount: -1 }, { amount: 1.5 }, { amount: 9007199254740992 }, { amount: '9223372036854775808' }]) {
+        assert.throws(() => mutate(base(), [{ entity: 'Item', action: 'update', id: 5, data }]));
+    }
+});
+
+// Controller diuji memakai adapter transaksi in-memory, tanpa mengakses database lokal.
+const modelPath = require.resolve('../models');
+const original = require.cache[modelPath];
+const record = { id: 1, status: 'draft', version: 1, before: base(), after: base(), toJSON() { return { ...this }; }, async update(values) { Object.assign(this, values); } };
+let used = false;
+const windowState = { isOpen: true, async update(values) { Object.assign(this, values); } };
+const writes = [];
+const fake = {
+    Sequelize: { Op: { in: Symbol('in') }, Transaction: { ISOLATION_LEVELS: { SERIALIZABLE: 'SERIALIZABLE' } } },
+    sequelize: { transaction: async (_, callback) => callback({ LOCK: { UPDATE: 'UPDATE' } }) },
+    BudgetRevision: { findByPk: async () => record },
+    BudgetRevisionWindow: { findByPk: async () => windowState },
+    SubInvoice: { findOne: async () => used ? { id: 1 } : null },
+    PersonalCost: { findOne: async () => null },
+    Account: { count: async () => 1 }
+};
+for (const entity of entities) fake[entity] = {
+    findAll: async () => base()[entity],
+    create: async values => { writes.push({ entity, values }); return { id: 100 }; },
+    update: async values => { writes.push({ entity, values }); },
+    destroy: async () => { writes.push({ entity, deleted: true }); }
+};
+require.cache[modelPath] = { id: modelPath, filename: modelPath, loaded: true, exports: fake };
+const controller = require('../controller/budgetRevision');
+if (original) require.cache[modelPath] = original; else delete require.cache[modelPath];
+async function call(handler, body, role = 'operator') {
+    let status, payload;
+    await handler({ params: { id: '1' }, body, user: { id: 1, role }, method: 'POST' }, { status(value) { status = value; return this; }, json(value) { payload = value; } });
+    return { status, payload };
+}
+test('save menolak hapus induk yang memiliki realisasi dan tidak menulis master', async () => {
+    used = true;
+    const result = await call(controller.save, { version: 1, operations: [{ entity: 'Komponen', action: 'delete', id: 3 }] });
+    assert.equal(result.status, 409);
+    assert.equal(record.after.Item.length, 1);
+    assert.equal(writes.length, 0);
+});
+test('apply memeriksa ulang realisasi yang muncul setelah draft disimpan', async () => {
+    record.after = mutate(base(), [{ entity: 'Komponen', action: 'delete', id: 3 }]);
+    const result = await call(controller.apply, { version: 1 });
+    assert.equal(result.status, 409);
+    assert.equal(writes.length, 0);
+});
+test('apply menolak master berubah dan versi draft kedaluwarsa', async () => {
+    record.before = base();
+    record.before.Item[0].amount = '9';
+    assert.equal((await call(controller.apply, { version: 1 })).status, 409);
+    assert.equal((await call(controller.save, { version: 0 })).status, 409);
+    assert.equal(writes.length, 0);
+});
+test('apply memetakan ID sementara menjadi ID master dan menutup draft', async () => {
+    used = false;
+    record.before = base();
+    record.after = mutate(base(), [
+        { entity: 'SubKomponen', action: 'add', id: -1, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3 } },
+        { entity: 'Item', action: 'add', id: -2, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: -1, amount: '20' } }
+    ]);
+    const result = await call(controller.apply, { version: 1 });
+    assert.equal(result.status, 200);
+    assert.equal(writes[1].values.SubKomponenId, 100);
+    assert.equal(record.status, 'applied');
+    assert.equal((await call(controller.apply, { version: 2 })).status, 409);
+});
+test('masa revisi tertutup menolak create/save/apply tanpa mengubah draft atau master', async () => {
+    windowState.isOpen = false;
+    const previousWrites = writes.length;
+    const previousVersion = record.version;
+    for (const handler of [controller.create, controller.save, controller.apply]) {
+        const result = await call(handler, { version: previousVersion });
+        assert.equal(result.status, 409);
+        assert.match(result.payload.message, /Masa revisi/);
+    }
+    assert.equal(record.version, previousVersion);
+    assert.equal(writes.length, previousWrites);
+});
+test('operator tidak dapat membuka masa revisi, admin bisa membuka dan menutup', async () => {
+    assert.equal((await call(controller.openWindow, {})).status, 403);
+    assert.equal(windowState.isOpen, false);
+    assert.equal((await call(controller.openWindow, {}, 'admin')).status, 200);
+    assert.equal(windowState.isOpen, true);
+    assert.equal(windowState.openedBy, 1);
+    assert.equal((await call(controller.openWindow, {}, 'admin')).status, 409);
+    assert.equal((await call(controller.closeWindow, {}, 'superAdmin')).status, 200);
+    assert.equal(windowState.isOpen, false);
+    assert.equal(windowState.closedBy, 1);
+});
+test('draft dapat dilihat dan dibatalkan saat masa revisi ditutup', async () => {
+    record.status = 'draft';
+    assert.equal((await call(controller.get, {})).status, 200);
+    assert.equal((await call(controller.cancel, { version: record.version })).status, 200);
+    assert.equal(record.status, 'cancelled');
+});
+test('endpoint master hanya mengizinkan pembacaan', () => {
+    const guard = require('../middleware/budgetMasterReadOnly');
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
+        let status;
+        guard({ method }, { status(value) { status = value; return this; }, json() {} }, () => assert.fail('Mutasi master lolos'));
+        assert.equal(status, 409);
+    }
+    let passed = false;
+    guard({ method: 'GET' }, {}, () => { passed = true; });
+    assert.equal(passed, true);
+});

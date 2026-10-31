@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "username": "superAdmin",
+    "name": "superAdmin",
+    "role": "superAdmin",
+    "DivisionId": 1,
+    "password": "$2b$10$DXOUDZoVDZTCxYg8FzK5G.eoMok7OlvsyuEmDpVxacKaE/PZg0IZ."
+  },
+  {
+    "id": 2,
+    "username": "admin",
+    "name": "admin",
+    "role": "admin",
+    "DivisionId": 1,
+    "password": "$2b$10$g8LJFITbCVARpMTDIm2qpOBUKtBTWHjytdatCK3efHZblu2Ohw.PG"
+  },
+  {
+    "id": 3,
+    "username": "operator",
+    "name": "operator",
+    "role": "operator",
+    "DivisionId": 1,
+    "password": "$2b$10$OzF69Ums1BwzdrDrDWMcP.s5S20cVzuOsoc1sJ7Ndo8AUNy9ArYzW"
+  },
+  {
+    "id": 4,
+    "username": "staff1",
+    "name": "Staff Tata Usaha (1)",
+    "role": "staff",
+    "DivisionId": 1,
+    "password": "$2b$10$cSzfIRHsRiiJ4J/v3m3PPepmHZMdYiLGzOeOY9jGUSGYnyfRHj64K"
+  },
+  {
+    "id": 5,
+    "username": "staff2",
+    "name": "Staff Inspeksi (2)",
+    "role": "staff",
+    "DivisionId": 2,
+    "password": "$2b$10$7cGoLr3smLg0D19YC7s/WOZt8w.3I2..ouoT6RO6WcwDbtqA2pbGm"
+  },
+  {
+    "id": 6,
+    "username": "staff3",
+    "name": "Staff Sertifikasi (3)",
+    "role": "staff",
+    "DivisionId": 3,
+    "password": "$2b$10$SeG14tr5O1j3KQpYHuowRONJU1VrDvK.Hj6YjBYolUhRn9HwVZ9IO"
+  },
+  {
+    "id": 7,
+    "username": "staff4",
+    "name": "Staff Penindakan (4)",
+    "role": "staff",
+    "DivisionId": 4,
+    "password": "$2b$10$Z9ql3fKbV1tFVvtLGa3VbOQ3LXLGxSx/dXqIeXXHQkUvMSYivihEq"
+  },
+  {
+    "id": 8,
+    "username": "staff5",
+    "name": "Staff Pengujian (5)",
+    "role": "staff",
+    "DivisionId": 5,
+    "password": "$2b$10$aWSDJt2v5/13UtxCj/Z5LujsmGqgKiyzs4AavEYKEFyDg4pAEYGEa"
+  },
+  {
+    "id": 9,
+    "username": "staff6",
+    "name": "Staff Penindakan (6)",
+    "role": "staff",
+    "DivisionId": 6,
+    "password": "$2b$10$BsJlUDyWvlngwXR13RU7rel2m3cinPs7OZQVQ50.NrZK72rs2EqIW"
+  }
+]

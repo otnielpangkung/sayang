@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const { login } = require('../controller/userController');
+router.post('/login', login);
+router.use(require('./authenticate'));
+router.use('/', require('./user'));
+router.use('/database', require('./database'));
+router.use('/budget-revisions', require('./budgetRevision'));
+router.use('/traveller', require('./traveller'));
+router.use('/invoices', require('./invoice'));
+module.exports = router;

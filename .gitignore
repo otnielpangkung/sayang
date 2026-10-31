@@ -1,0 +1,11 @@
+node_modules/
+tmp/
+uploads/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+config/config.json
+.aws/
+.qodo/

@@ -1,0 +1,1002 @@
+[
+  {
+    "id": 2,
+    "code": "511111",
+    "name": "Belanja Gaji Pokok PNS"
+  },
+  {
+    "id": 3,
+    "code": "511119",
+    "name": "Belanja Pembulatan Gaji PNS"
+  },
+  {
+    "id": 4,
+    "code": "511121",
+    "name": "Belanja Tunj. Suami/Istri PNS"
+  },
+  {
+    "id": 5,
+    "code": "511122",
+    "name": "Belanja Tunj. Anak PNS"
+  },
+  {
+    "id": 6,
+    "code": "511123",
+    "name": "Belanja Tunj. Struktural PNS"
+  },
+  {
+    "id": 7,
+    "code": "511124",
+    "name": "Belanja Tunj. Fungsional PNS"
+  },
+  {
+    "id": 8,
+    "code": "511125",
+    "name": "Belanja Tunj. PPh PNS"
+  },
+  {
+    "id": 9,
+    "code": "511126",
+    "name": "Belanja Tunj. Beras PNS"
+  },
+  {
+    "id": 10,
+    "code": "511127",
+    "name": "Belanja Tunj. Kemahalan PNS"
+  },
+  {
+    "id": 11,
+    "code": "511128",
+    "name": "Belanja Tunjangan Lauk Pauk PNS"
+  },
+  {
+    "id": 12,
+    "code": "511129",
+    "name": "Belanja Uang Makan PNS"
+  },
+  {
+    "id": 13,
+    "code": "511131",
+    "name": "Belanja Tunj. Perbaikan Penghasilan PNS"
+  },
+  {
+    "id": 14,
+    "code": "511132",
+    "name": "Belanja Tunj. Cacat PNS"
+  },
+  {
+    "id": 15,
+    "code": "511133",
+    "name": "Belanja Tunj. Khusus Peralihan PNS"
+  },
+  {
+    "id": 16,
+    "code": "511134",
+    "name": "Belanja Tunj. Kompensasi Kerja PNS"
+  },
+  {
+    "id": 17,
+    "code": "511135",
+    "name": "Belanja Tunj. Daerah Terpencil/Sangat Terpencil PNS"
+  },
+  {
+    "id": 18,
+    "code": "511136",
+    "name": "Belanja Tunj. Guru/Dosen/PNS Yang Dipekerjakan Pada Sekolah/PT Swasta/Badan/Komisi"
+  },
+  {
+    "id": 19,
+    "code": "511137",
+    "name": "Belanja Tunj. Tugas Belajar Tenaga Pengajar Biasa pada PT untuk mengikuti pendidikan Pasca Sarjana PNS"
+  },
+  {
+    "id": 20,
+    "code": "511138",
+    "name": "Belanja Tunjangan Khusus Papua PNS"
+  },
+  {
+    "id": 21,
+    "code": "511139",
+    "name": "Belanja Tunjangan SAR PNS"
+  },
+  {
+    "id": 22,
+    "code": "511147",
+    "name": "Belanja Tunj. Lain-lain termasuk uang duka PNS Dalam dan Luar Negeri"
+  },
+  {
+    "id": 23,
+    "code": "511149",
+    "name": "Belanja Lokal Staff Lainnya"
+  },
+  {
+    "id": 24,
+    "code": "511151",
+    "name": "Belanja Tunjangan Umum PNS"
+  },
+  {
+    "id": 25,
+    "code": "511311",
+    "name": "Belanja Gaji Pokok Pejabat Negara"
+  },
+  {
+    "id": 26,
+    "code": "511319",
+    "name": "Belanja Pembulatan Gaji Pejabat Negara"
+  },
+  {
+    "id": 27,
+    "code": "511321",
+    "name": "Belanja Tunj. Suami/Istri Pejabat Negara"
+  },
+  {
+    "id": 28,
+    "code": "511322",
+    "name": "Belanja Tunj. Anak Pejabat Negara"
+  },
+  {
+    "id": 29,
+    "code": "511323",
+    "name": "Belanja Tunj. Struktural Pejabat Negara"
+  },
+  {
+    "id": 30,
+    "code": "511324",
+    "name": "Belanja Tunj. PPh Pejabat Negara"
+  },
+  {
+    "id": 31,
+    "code": "511325",
+    "name": "Belanja Tunj. Beras Pejabat Negara"
+  },
+  {
+    "id": 32,
+    "code": "511331",
+    "name": "Belanja Tunj. Komunikasi Intensif Pejabat Negara"
+  },
+  {
+    "id": 33,
+    "code": "511332",
+    "name": "Belanja Uang Kehormatan Pejabat Negara"
+  },
+  {
+    "id": 34,
+    "code": "511333",
+    "name": "Belanja Uang Paket Harian Pejabat Negara"
+  },
+  {
+    "id": 35,
+    "code": "511334",
+    "name": "Belanja Bantuan Penunjang Kegiatan Dewan Pejabat Negara"
+  },
+  {
+    "id": 36,
+    "code": "511335",
+    "name": "Belanja Pelayanan Sidang dan Penyelesaian Tugas Mendesak Pejabat Negara"
+  },
+  {
+    "id": 37,
+    "code": "511336",
+    "name": "Belanja Tunjangan Pembinaan Kegiatan dan Khusus BPK Pejabat Negara"
+  },
+  {
+    "id": 38,
+    "code": "511337",
+    "name": "Belanja Tunjangan Lain-lain Termasuk Uang Duka Pejabat Negara"
+  },
+  {
+    "id": 39,
+    "code": "511338",
+    "name": "Belanja Tunjangan Fasilitas KPK"
+  },
+  {
+    "id": 40,
+    "code": "511339",
+    "name": "Belanja Tunjangan Penghasilan Pejabat Negara"
+  },
+  {
+    "id": 41,
+    "code": "511411",
+    "name": "Belanja Gaji Dokter dan Bidan PTT"
+  },
+  {
+    "id": 42,
+    "code": "511412",
+    "name": "Belanja Tunjangan Pajak PPh Dokter dan Bidan PTT"
+  },
+  {
+    "id": 43,
+    "code": "511413",
+    "name": "Belanja Tunjangan Daerah Terpencil Dokter dan Bidan PTT"
+  },
+  {
+    "id": 44,
+    "code": "511414",
+    "name": "Belanja Tunjangan Dokter dan Bidan PTT"
+  },
+  {
+    "id": 45,
+    "code": "511519",
+    "name": "Belanja Tunjangan Lainnya Pegawai Non PNS"
+  },
+  {
+    "id": 46,
+    "code": "511521",
+    "name": "Belanja Tunjangan Tenaga Pendidik Non PNS"
+  },
+  {
+    "id": 47,
+    "code": "511522",
+    "name": "Belanja Tunjangan Tenaga Penyuluh Non PNS"
+  },
+  {
+    "id": 48,
+    "code": "511611",
+    "name": "Belanja Gaji Pokok PPPK"
+  },
+  {
+    "id": 49,
+    "code": "511619",
+    "name": "Belanja Pembulatan Gaji PPPK"
+  },
+  {
+    "id": 50,
+    "code": "511621",
+    "name": "Belanja Tunjangan Suami/Istri PPPK"
+  },
+  {
+    "id": 51,
+    "code": "511622",
+    "name": "Belanja Tunjangan Anak PPPK"
+  },
+  {
+    "id": 52,
+    "code": "511623",
+    "name": "Belanja Tunjangan Struktural PPPK"
+  },
+  {
+    "id": 53,
+    "code": "511624",
+    "name": "Belanja Tunjangan Fungsional PPPK"
+  },
+  {
+    "id": 54,
+    "code": "511625",
+    "name": "Belanja Tunjangan Beras PPPK"
+  },
+  {
+    "id": 55,
+    "code": "511626",
+    "name": "Belanja Tunjangan Kemahalan PPPK"
+  },
+  {
+    "id": 56,
+    "code": "511627",
+    "name": "Belanja Tunjangan Lauk Pauk PPPK"
+  },
+  {
+    "id": 57,
+    "code": "511628",
+    "name": "Belanja Uang Makan PPPK"
+  },
+  {
+    "id": 58,
+    "code": "511629",
+    "name": "Belanja Tunjangan Kompensasi Kerja PPPK"
+  },
+  {
+    "id": 59,
+    "code": "511631",
+    "name": "Belanja Tunjangan Daerah Terpencil/Sangat Terpencil PPPK"
+  },
+  {
+    "id": 60,
+    "code": "511632",
+    "name": "Belanja Tunjangan Khusus Papua PPPK"
+  },
+  {
+    "id": 61,
+    "code": "511633",
+    "name": "Belanja Tunjangan Umum PPPK"
+  },
+  {
+    "id": 62,
+    "code": "512111",
+    "name": "Belanja Uang Honor Tetap"
+  },
+  {
+    "id": 63,
+    "code": "512211",
+    "name": "Belanja Uang Lembur"
+  },
+  {
+    "id": 64,
+    "code": "512212",
+    "name": "Belanja Uang Lembur PPPK"
+  },
+  {
+    "id": 65,
+    "code": "512411",
+    "name": "Belanja Pegawai (Tunjangan Khusus/Kegiatan/Kinerja)"
+  },
+  {
+    "id": 66,
+    "code": "512412",
+    "name": "Belanja Pegawai Transito"
+  },
+  {
+    "id": 67,
+    "code": "512414",
+    "name": "Belanja Pegawai Tunjangan Khusus/Kegiatan/Kinerja PPPK"
+  },
+  {
+    "id": 68,
+    "code": "513111",
+    "name": "Belanja Pensiun dan Uang Tunggu PNS"
+  },
+  {
+    "id": 69,
+    "code": "521111",
+    "name": "Belanja Keperluan Perkantoran"
+  },
+  {
+    "id": 70,
+    "code": "521112",
+    "name": "Belanja Pengadaan Bahan Makanan"
+  },
+  {
+    "id": 71,
+    "code": "521113",
+    "name": "Belanja Penambah Daya Tahan Tubuh"
+  },
+  {
+    "id": 72,
+    "code": "521114",
+    "name": "Belanja Pengiriman Surat Dinas Pos Pusat"
+  },
+  {
+    "id": 73,
+    "code": "521115",
+    "name": "Belanja Honor Operasional Satuan Kerja"
+  },
+  {
+    "id": 74,
+    "code": "521116",
+    "name": "Belanja Keperluan Perkantoran Atase Pertahanan Luar Negeri"
+  },
+  {
+    "id": 75,
+    "code": "521119",
+    "name": "Belanja Barang Operasional Lainnya"
+  },
+  {
+    "id": 76,
+    "code": "521121",
+    "name": "Belanja Barang Operasional kepada BLU dalam Satu Kementerian Negara/Lembaga"
+  },
+  {
+    "id": 77,
+    "code": "521131",
+    "name": "Belanja Barang Operasional - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 78,
+    "code": "521211",
+    "name": "Belanja Bahan"
+  },
+  {
+    "id": 79,
+    "code": "521212",
+    "name": "Belanja Barang Transito"
+  },
+  {
+    "id": 80,
+    "code": "521213",
+    "name": "Belanja Honor Output Kegiatan"
+  },
+  {
+    "id": 81,
+    "code": "521214",
+    "name": "Belanja Rugi Selisih Kurs Uang Persediaan"
+  },
+  {
+    "id": 82,
+    "code": "521215",
+    "name": "Belanja Biaya Operasional Penyelenggaraan Pembayaran Manfaat Pensiun"
+  },
+  {
+    "id": 83,
+    "code": "521216",
+    "name": "Belanja Pencairan Bantuan Pendanaan Perguruan Tinggi Negeri Badan Hukum"
+  },
+  {
+    "id": 84,
+    "code": "521217",
+    "name": "Belanja Denda Keterlambatan Pembayaran Tagihan Kepada Negara"
+  },
+  {
+    "id": 85,
+    "code": "521218",
+    "name": "Belanja dalam Rangka Refund Dana PHLN"
+  },
+  {
+    "id": 86,
+    "code": "521219",
+    "name": "Belanja Barang Non Operasional Lainnya"
+  },
+  {
+    "id": 87,
+    "code": "521231",
+    "name": "Belanja Barang Pemberian Penghargaan dalam bentuk uang"
+  },
+  {
+    "id": 88,
+    "code": "521232",
+    "name": "Belanja Barang Pemberian Beasiswa Non PNS dalam bentuk uang"
+  },
+  {
+    "id": 89,
+    "code": "521233",
+    "name": "Belanja Barang Pemberian Bantuan Operasional dalam bentuk uang"
+  },
+  {
+    "id": 90,
+    "code": "521234",
+    "name": "Belanja Barang Pemberian Penghargaan dalam bentuk barang"
+  },
+  {
+    "id": 91,
+    "code": "521241",
+    "name": "Belanja Barang Non Operasional - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 92,
+    "code": "521252",
+    "name": "Belanja Peralatan dan Mesin - Ekstrakomptabel"
+  },
+  {
+    "id": 93,
+    "code": "521253",
+    "name": "Belanja Gedung dan Bangunan - Ekstrakomptabel"
+  },
+  {
+    "id": 94,
+    "code": "521254",
+    "name": "Belanja Aset Tetap Lainnya - Ekstrakomptabel"
+  },
+  {
+    "id": 95,
+    "code": "521511",
+    "name": "Belanja Barang Pengganti PPN Dalam Rangka Hibah MCC"
+  },
+  {
+    "id": 96,
+    "code": "521512",
+    "name": "Belanja Barang Pengganti PPh Dalam Rangka Hibah MCC"
+  },
+  {
+    "id": 97,
+    "code": "521513",
+    "name": "Belanja Barang Pengganti Pajak Lainnya Dalam Rangka Hibah MCC"
+  },
+  {
+    "id": 98,
+    "code": "521711",
+    "name": "Belanja Kontribusi pada Organisasi Internasional dan Trust Fund"
+  },
+  {
+    "id": 99,
+    "code": "521721",
+    "name": "Belanja Kontribusi Dana Dukungan Kelayakan (Viability Gap Fund)"
+  },
+  {
+    "id": 100,
+    "code": "521723",
+    "name": "Belanja Ketersediaan Layanan (Availability Payment)"
+  },
+  {
+    "id": 101,
+    "code": "521724",
+    "name": "Belanja Kompensasi Finansial Penjamin Infrastruktur"
+  },
+  {
+    "id": 102,
+    "code": "521725",
+    "name": "Belanja Regres Penjaminan Infrastruktur"
+  },
+  {
+    "id": 103,
+    "code": "521811",
+    "name": "Belanja Barang Persediaan Barang Konsumsi"
+  },
+  {
+    "id": 104,
+    "code": "521812",
+    "name": "Belanja Barang Persediaan Amunisi"
+  },
+  {
+    "id": 105,
+    "code": "521813",
+    "name": "Belanja Barang Persediaan Pita Cukai, Meterai dan Leges"
+  },
+  {
+    "id": 106,
+    "code": "521821",
+    "name": "Belanja Barang Persediaan bahan baku"
+  },
+  {
+    "id": 107,
+    "code": "521822",
+    "name": "Belanja Barang Persediaan barang dalam proses"
+  },
+  {
+    "id": 108,
+    "code": "521831",
+    "name": "Belanja Barang Persediaan untuk tujuan strategis/berjaga-jaga"
+  },
+  {
+    "id": 109,
+    "code": "521832",
+    "name": "Belanja Barang Persediaan Lainnya"
+  },
+  {
+    "id": 110,
+    "code": "521841",
+    "name": "Belanja Barang Persediaan - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 111,
+    "code": "522111",
+    "name": "Belanja Langganan Listrik"
+  },
+  {
+    "id": 112,
+    "code": "522112",
+    "name": "Belanja Langganan Telepon"
+  },
+  {
+    "id": 113,
+    "code": "522113",
+    "name": "Belanja Langganan Air"
+  },
+  {
+    "id": 114,
+    "code": "522119",
+    "name": "Belanja Langganan Daya dan Jasa Lainnya"
+  },
+  {
+    "id": 115,
+    "code": "522121",
+    "name": "Belanja Jasa Pos dan Giro"
+  },
+  {
+    "id": 116,
+    "code": "522131",
+    "name": "Belanja Jasa Konsultan"
+  },
+  {
+    "id": 117,
+    "code": "522141",
+    "name": "Belanja Sewa"
+  },
+  {
+    "id": 118,
+    "code": "522151",
+    "name": "Belanja Jasa Profesi"
+  },
+  {
+    "id": 119,
+    "code": "522171",
+    "name": "Belanja Fee Pelayanan Bank/Pos Persepsi"
+  },
+  {
+    "id": 120,
+    "code": "522172",
+    "name": "Belanja Jasa Pelayanan Perbendaharaan"
+  },
+  {
+    "id": 121,
+    "code": "522191",
+    "name": "Belanja Jasa Lainnya"
+  },
+  {
+    "id": 122,
+    "code": "522192",
+    "name": "Belanja Jasa - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 123,
+    "code": "523111",
+    "name": "Belanja Pemeliharaan Gedung dan Bangunan"
+  },
+  {
+    "id": 124,
+    "code": "523112",
+    "name": "Belanja Barang Persediaan Pemeliharaan Gedung dan Bangunan"
+  },
+  {
+    "id": 125,
+    "code": "523113",
+    "name": "Belanja Asuransi Gedung dan Banguna"
+  },
+  {
+    "id": 126,
+    "code": "523119",
+    "name": "Belanja Pemeliharaan Gedung dan Bangunan Lainnya"
+  },
+  {
+    "id": 127,
+    "code": "523121",
+    "name": "Belanja Pemeliharaan Peralatan dan Mesin"
+  },
+  {
+    "id": 128,
+    "code": "523122",
+    "name": "Belanja Bahan Bakar Minyak dan Pelumas (BMP) dan Pelumas Khusus Non Pertamina"
+  },
+  {
+    "id": 129,
+    "code": "523123",
+    "name": "Belanja Barang Persediaan Pemeliharaan Peralatan dan Mesin"
+  },
+  {
+    "id": 130,
+    "code": "523129",
+    "name": "Belanja Pemeliharaan Peralatan dan Mesin Lainnya"
+  },
+  {
+    "id": 131,
+    "code": "523191",
+    "name": "Belanja Barang Persediaan Pemeliharaan Lainnya"
+  },
+  {
+    "id": 132,
+    "code": "523199",
+    "name": "Belanja Pemeliharaan Lainnya"
+  },
+  {
+    "id": 133,
+    "code": "524111",
+    "name": "Belanja Perjalanan Dinas Biasa"
+  },
+  {
+    "id": 134,
+    "code": "524112",
+    "name": "Belanja Perjalanan Dinas Tetap"
+  },
+  {
+    "id": 135,
+    "code": "524113",
+    "name": "Belanja Perjalanan Dinas Dalam Kota"
+  },
+  {
+    "id": 136,
+    "code": "524114",
+    "name": "Belanja Perjalanan Dinas Paket Meeting Dalam Kota"
+  },
+  {
+    "id": 137,
+    "code": "524115",
+    "name": "Belanja Perjalanan Dinas - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 138,
+    "code": "524119",
+    "name": "Belanja Perjalanan Dinas Paket Meeting Luar Kota"
+  },
+  {
+    "id": 139,
+    "code": "524211",
+    "name": "Belanja Perjalanan Dinas Biasa - Luar Negeri"
+  },
+  {
+    "id": 140,
+    "code": "524212",
+    "name": "Belanja Perjalanan Dinas Tetap - Luar Negeri"
+  },
+  {
+    "id": 141,
+    "code": "524219",
+    "name": "Belanja Perjalanan Dinas Lainnya - Luar Negeri"
+  },
+  {
+    "id": 142,
+    "code": "525111",
+    "name": "Belanja Gaji dan Tunjangan"
+  },
+  {
+    "id": 143,
+    "code": "525112",
+    "name": "Belanja Barang"
+  },
+  {
+    "id": 144,
+    "code": "525113",
+    "name": "Belanja Jasa"
+  },
+  {
+    "id": 145,
+    "code": "525114",
+    "name": "Belanja Pemeliharaan"
+  },
+  {
+    "id": 146,
+    "code": "525115",
+    "name": "Belanja Perjalanan"
+  },
+  {
+    "id": 147,
+    "code": "525116",
+    "name": "Belanja atas Pengelolaan Endowment Fund"
+  },
+  {
+    "id": 148,
+    "code": "525117",
+    "name": "Belanja Pengelolaan Dana Perkebunan Kelapa Sawit"
+  },
+  {
+    "id": 149,
+    "code": "525118",
+    "name": "Belanja Ketersediaan Layanan BLU"
+  },
+  {
+    "id": 150,
+    "code": "525119",
+    "name": "Belanja Penyediaan Barang dan Jasa BLU Lainnya"
+  },
+  {
+    "id": 151,
+    "code": "525121",
+    "name": "Belanja Barang Persediaan Barang Konsumsi - BLU"
+  },
+  {
+    "id": 152,
+    "code": "525122",
+    "name": "Belanja Barang Persediaan Amunisi - BLU"
+  },
+  {
+    "id": 153,
+    "code": "525123",
+    "name": "Belanja Barang Persediaan Pemeliharaan - BLU"
+  },
+  {
+    "id": 154,
+    "code": "525124",
+    "name": "Belanja Barang Persediaan Pita Cukai, Materai dan Leges - BLU"
+  },
+  {
+    "id": 155,
+    "code": "525151",
+    "name": "Belanja Pengelolaan Dana Program Lingkungan Hidup"
+  },
+  {
+    "id": 156,
+    "code": "525152",
+    "name": "Belanja Barang BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 157,
+    "code": "525153",
+    "name": "Belanja Barang Persediaan BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 158,
+    "code": "525154",
+    "name": "Belanja Jasa BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 159,
+    "code": "525155",
+    "name": "Belanja Pemeliharaan BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 160,
+    "code": "525156",
+    "name": "Belanja Perjalanan BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 161,
+    "code": "525162",
+    "name": "Belanja Peralatan dan Mesin - Ekstrakomptabel BLU"
+  },
+  {
+    "id": 162,
+    "code": "525163",
+    "name": "Belanja Gedung dan Bangunan - Ekstrakomptabel BLU"
+  },
+  {
+    "id": 163,
+    "code": "525164",
+    "name": "Belanja Aset Tetap Lainnya - Ekstrakomptabel BLU"
+  },
+  {
+    "id": 164,
+    "code": "531111",
+    "name": "Belanja Modal Tanah"
+  },
+  {
+    "id": 165,
+    "code": "531112",
+    "name": "Belanja Modal Pembebasan Tanah"
+  },
+  {
+    "id": 166,
+    "code": "531113",
+    "name": "Belanja Modal Pembayaran Honor Tim Tanah"
+  },
+  {
+    "id": 167,
+    "code": "531114",
+    "name": "Belanja Modal Pembuatan Sertifikat Tanah"
+  },
+  {
+    "id": 168,
+    "code": "531115",
+    "name": "Belanja Modal Pengurukan dan Pematangan Tanah"
+  },
+  {
+    "id": 169,
+    "code": "531116",
+    "name": "Belanja Modal Biaya Pengukuran Tanah"
+  },
+  {
+    "id": 170,
+    "code": "531117",
+    "name": "Belanja Modal Perjalanan Pengadaan Tanah"
+  },
+  {
+    "id": 171,
+    "code": "532111",
+    "name": "Belanja Modal Peralatan dan Mesin"
+  },
+  {
+    "id": 172,
+    "code": "532112",
+    "name": "Belanja Modal Bahan Baku Peralatan dan Mesin"
+  },
+  {
+    "id": 173,
+    "code": "532114",
+    "name": "Belanja Modal Sewa Peralatan dan Mesin"
+  },
+  {
+    "id": 174,
+    "code": "532115",
+    "name": "Belanja Modal Perencanaan dan Pengawasan Peralatan dan Mesin"
+  },
+  {
+    "id": 175,
+    "code": "532116",
+    "name": "Belanja Modal Perijinan Peralatan dan Mesin"
+  },
+  {
+    "id": 176,
+    "code": "532117",
+    "name": "Belanja Modal Pemasangan Peralatan dan Mesin"
+  },
+  {
+    "id": 177,
+    "code": "532118",
+    "name": "Belanja Modal Perjalanan Peralatan dan Mesin"
+  },
+  {
+    "id": 178,
+    "code": "532119",
+    "name": "Belanja Modal Peralatan dan Mesin â€“ Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 179,
+    "code": "532121",
+    "name": "Belanja Penambahan Nilai Peralatan dan Mesin"
+  },
+  {
+    "id": 180,
+    "code": "533111",
+    "name": "Belanja Modal Gedung dan Bangunan"
+  },
+  {
+    "id": 181,
+    "code": "533112",
+    "name": "Belanja Modal Bahan Baku Gedung dan Bangunan"
+  },
+  {
+    "id": 182,
+    "code": "533114",
+    "name": "Belanja Modal Sewa Peralatan Gedung dan Bangunan"
+  },
+  {
+    "id": 183,
+    "code": "533115",
+    "name": "Belanja Modal Perencanaan dan Pengawasan Gedung dan Bangunan"
+  },
+  {
+    "id": 184,
+    "code": "533116",
+    "name": "Belanja Modal Perizinan Gedung dan Bangunan"
+  },
+  {
+    "id": 185,
+    "code": "536112",
+    "name": "Belanja Modal Bahan Baku Aset Tetap Lainnya/ Aset Lainnya"
+  },
+  {
+    "id": 186,
+    "code": "536113",
+    "name": "Belanja Modal Sewa Aset Tetap Lainnya/ Aset Lainnya"
+  },
+  {
+    "id": 187,
+    "code": "536114",
+    "name": "Belanja Modal Upah Tenaga Kerja dan Honor Pengelola Teknis Aset Tetap Lainnya/ Aset Lainnya"
+  },
+  {
+    "id": 188,
+    "code": "536115",
+    "name": "Belanja Modal Perencanaan dan Pengawasan Aset Tetap Lainnya/ Aset lainnya"
+  },
+  {
+    "id": 189,
+    "code": "536116",
+    "name": "Belanja Modal Perizinan Aset Tetap Lainnya/ Aset Lainnya"
+  },
+  {
+    "id": 190,
+    "code": "536117",
+    "name": "Belanja Modal Perjalanan Aset Tetap Lainnya/ Aset Lainnya"
+  },
+  {
+    "id": 191,
+    "code": "536118",
+    "name": "Belanja Modal Lainnya â€“ Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 192,
+    "code": "536121",
+    "name": "Belanja Penambahan Nilai Aset Tetap Lainnya dan/atau Aset Lainnya"
+  },
+  {
+    "id": 193,
+    "code": "537111",
+    "name": "Belanja Modal Tanah - BLU"
+  },
+  {
+    "id": 194,
+    "code": "537112",
+    "name": "Belanja Modal Peralatan dan Mesin - BLU"
+  },
+  {
+    "id": 195,
+    "code": "537113",
+    "name": "Belanja Modal Gedung dan Bangunan - BLU"
+  },
+  {
+    "id": 196,
+    "code": "537114",
+    "name": "Belanja Modal Jalan, Irigasi dan Jaringan - BLU"
+  },
+  {
+    "id": 197,
+    "code": "537115",
+    "name": "Belanja Modal Lainnya - BLU"
+  },
+  {
+    "id": 198,
+    "code": "537122",
+    "name": "Belanja Modal Peralatan dan Mesin BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 199,
+    "code": "537123",
+    "name": "Belanja Modal Gedung dan Bangunan BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 200,
+    "code": "537125",
+    "name": "Belanja Modal Lainnya BLU - Penanganan Pandemi COVID-19"
+  },
+  {
+    "id": 201,
+    "code": "523133",
+    "name": "Belanja Pemeliharaan Jaringan"
+  }
+]

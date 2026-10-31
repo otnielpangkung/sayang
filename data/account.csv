@@ -1,0 +1,201 @@
+﻿id,accountCode,detailAccount,createdAt,updatedAt
+2,511111,Belanja Gaji Pokok PNS,02-01-23 4:49,02-01-23 4:49
+3,511119,Belanja Pembulatan Gaji PNS,02-01-23 4:49,02-01-23 4:49
+4,511121,Belanja Tunj. Suami/Istri PNS,02-01-23 4:49,02-01-23 4:49
+5,511122,Belanja Tunj. Anak PNS,02-01-23 4:49,02-01-23 4:49
+6,511123,Belanja Tunj. Struktural PNS,02-01-23 4:49,02-01-23 4:49
+7,511124,Belanja Tunj. Fungsional PNS,02-01-23 4:49,02-01-23 4:49
+8,511125,Belanja Tunj. PPh PNS,02-01-23 4:49,02-01-23 4:49
+9,511126,Belanja Tunj. Beras PNS,02-01-23 4:49,02-01-23 4:49
+10,511127,Belanja Tunj. Kemahalan PNS,02-01-23 4:49,02-01-23 4:49
+11,511128,Belanja Tunjangan Lauk Pauk PNS,02-01-23 4:49,02-01-23 4:49
+12,511129,Belanja Uang Makan PNS,02-01-23 4:49,02-01-23 4:49
+13,511131,Belanja Tunj. Perbaikan Penghasilan PNS,02-01-23 4:49,02-01-23 4:49
+14,511132,Belanja Tunj. Cacat PNS,02-01-23 4:49,02-01-23 4:49
+15,511133,Belanja Tunj. Khusus Peralihan PNS,02-01-23 4:49,02-01-23 4:49
+16,511134,Belanja Tunj. Kompensasi Kerja PNS,02-01-23 4:49,02-01-23 4:49
+17,511135,Belanja Tunj. Daerah Terpencil/Sangat Terpencil PNS,02-01-23 4:49,02-01-23 4:49
+18,511136,Belanja Tunj. Guru/Dosen/PNS Yang Dipekerjakan Pada Sekolah/PT Swasta/Badan/Komisi,02-01-23 4:49,02-01-23 4:49
+19,511137,Belanja Tunj. Tugas Belajar Tenaga Pengajar Biasa pada PT untuk mengikuti pendidikan Pasca Sarjana PNS,02-01-23 4:49,02-01-23 4:49
+20,511138,Belanja Tunjangan Khusus Papua PNS,02-01-23 4:49,02-01-23 4:49
+21,511139,Belanja Tunjangan SAR PNS,02-01-23 4:49,02-01-23 4:49
+22,511147,Belanja Tunj. Lain-lain termasuk uang duka PNS Dalam dan Luar Negeri,02-01-23 4:49,02-01-23 4:49
+23,511149,Belanja Lokal Staff Lainnya,02-01-23 4:49,02-01-23 4:49
+24,511151,Belanja Tunjangan Umum PNS,02-01-23 4:49,02-01-23 4:49
+25,511311,Belanja Gaji Pokok Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+26,511319,Belanja Pembulatan Gaji Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+27,511321,Belanja Tunj. Suami/Istri Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+28,511322,Belanja Tunj. Anak Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+29,511323,Belanja Tunj. Struktural Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+30,511324,Belanja Tunj. PPh Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+31,511325,Belanja Tunj. Beras Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+32,511331,Belanja Tunj. Komunikasi Intensif Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+33,511332,Belanja Uang Kehormatan Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+34,511333,Belanja Uang Paket Harian Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+35,511334,Belanja Bantuan Penunjang Kegiatan Dewan Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+36,511335,Belanja Pelayanan Sidang dan Penyelesaian Tugas Mendesak Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+37,511336,Belanja Tunjangan Pembinaan Kegiatan dan Khusus BPK Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+38,511337,Belanja Tunjangan Lain-lain Termasuk Uang Duka Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+39,511338,Belanja Tunjangan Fasilitas KPK,02-01-23 4:49,02-01-23 4:49
+40,511339,Belanja Tunjangan Penghasilan Pejabat Negara,02-01-23 4:49,02-01-23 4:49
+41,511411,Belanja Gaji Dokter dan Bidan PTT,02-01-23 4:49,02-01-23 4:49
+42,511412,Belanja Tunjangan Pajak PPh Dokter dan Bidan PTT,02-01-23 4:49,02-01-23 4:49
+43,511413,Belanja Tunjangan Daerah Terpencil Dokter dan Bidan PTT,02-01-23 4:49,02-01-23 4:49
+44,511414,Belanja Tunjangan Dokter dan Bidan PTT,02-01-23 4:49,02-01-23 4:49
+45,511519,Belanja Tunjangan Lainnya Pegawai Non PNS,02-01-23 4:49,02-01-23 4:49
+46,511521,Belanja Tunjangan Tenaga Pendidik Non PNS,02-01-23 4:49,02-01-23 4:49
+47,511522,Belanja Tunjangan Tenaga Penyuluh Non PNS,02-01-23 4:49,02-01-23 4:49
+48,511611,Belanja Gaji Pokok PPPK,02-01-23 4:49,02-01-23 4:49
+49,511619,Belanja Pembulatan Gaji PPPK,02-01-23 4:49,02-01-23 4:49
+50,511621,Belanja Tunjangan Suami/Istri PPPK,02-01-23 4:49,02-01-23 4:49
+51,511622,Belanja Tunjangan Anak PPPK,02-01-23 4:49,02-01-23 4:49
+52,511623,Belanja Tunjangan Struktural PPPK,02-01-23 4:49,02-01-23 4:49
+53,511624,Belanja Tunjangan Fungsional PPPK,02-01-23 4:49,02-01-23 4:49
+54,511625,Belanja Tunjangan Beras PPPK,02-01-23 4:49,02-01-23 4:49
+55,511626,Belanja Tunjangan Kemahalan PPPK,02-01-23 4:49,02-01-23 4:49
+56,511627,Belanja Tunjangan Lauk Pauk PPPK,02-01-23 4:49,02-01-23 4:49
+57,511628,Belanja Uang Makan PPPK,02-01-23 4:49,02-01-23 4:49
+58,511629,Belanja Tunjangan Kompensasi Kerja PPPK,02-01-23 4:49,02-01-23 4:49
+59,511631,Belanja Tunjangan Daerah Terpencil/Sangat Terpencil PPPK,02-01-23 4:49,02-01-23 4:49
+60,511632,Belanja Tunjangan Khusus Papua PPPK,02-01-23 4:49,02-01-23 4:49
+61,511633,Belanja Tunjangan Umum PPPK,02-01-23 4:49,02-01-23 4:49
+62,512111,Belanja Uang Honor Tetap,02-01-23 4:49,02-01-23 4:49
+63,512211,Belanja Uang Lembur,02-01-23 4:49,02-01-23 4:49
+64,512212,Belanja Uang Lembur PPPK,02-01-23 4:49,02-01-23 4:49
+65,512411,Belanja Pegawai (Tunjangan Khusus/Kegiatan/Kinerja),02-01-23 4:49,02-01-23 4:49
+66,512412,Belanja Pegawai Transito,02-01-23 4:49,02-01-23 4:49
+67,512414,Belanja Pegawai Tunjangan Khusus/Kegiatan/Kinerja PPPK,02-01-23 4:49,02-01-23 4:49
+68,513111,Belanja Pensiun dan Uang Tunggu PNS,02-01-23 4:49,02-01-23 4:49
+69,521111,Belanja Keperluan Perkantoran,02-01-23 4:49,02-01-23 4:49
+70,521112,Belanja Pengadaan Bahan Makanan,02-01-23 4:49,02-01-23 4:49
+71,521113,Belanja Penambah Daya Tahan Tubuh,02-01-23 4:49,02-01-23 4:49
+72,521114,Belanja Pengiriman Surat Dinas Pos Pusat,02-01-23 4:49,02-01-23 4:49
+73,521115,Belanja Honor Operasional Satuan Kerja,02-01-23 4:49,02-01-23 4:49
+74,521116,Belanja Keperluan Perkantoran Atase Pertahanan Luar Negeri,02-01-23 4:49,02-01-23 4:49
+75,521119,Belanja Barang Operasional Lainnya,02-01-23 4:49,02-01-23 4:49
+76,521121,Belanja Barang Operasional kepada BLU dalam Satu Kementerian Negara/Lembaga,02-01-23 4:49,02-01-23 4:49
+77,521131,Belanja Barang Operasional - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+78,521211,Belanja Bahan,02-01-23 4:49,02-01-23 4:49
+79,521212,Belanja Barang Transito,02-01-23 4:49,02-01-23 4:49
+80,521213,Belanja Honor Output Kegiatan,02-01-23 4:49,02-01-23 4:49
+81,521214,Belanja Rugi Selisih Kurs Uang Persediaan,02-01-23 4:49,02-01-23 4:49
+82,521215,Belanja Biaya Operasional Penyelenggaraan Pembayaran Manfaat Pensiun,02-01-23 4:49,02-01-23 4:49
+83,521216,Belanja Pencairan Bantuan Pendanaan Perguruan Tinggi Negeri Badan Hukum,02-01-23 4:49,02-01-23 4:49
+84,521217,Belanja Denda Keterlambatan Pembayaran Tagihan Kepada Negara,02-01-23 4:49,02-01-23 4:49
+85,521218,Belanja dalam Rangka Refund Dana PHLN,02-01-23 4:49,02-01-23 4:49
+86,521219,Belanja Barang Non Operasional Lainnya,02-01-23 4:49,02-01-23 4:49
+87,521231,Belanja Barang Pemberian Penghargaan dalam bentuk uang,02-01-23 4:49,02-01-23 4:49
+88,521232,Belanja Barang Pemberian Beasiswa Non PNS dalam bentuk uang,02-01-23 4:49,02-01-23 4:49
+89,521233,Belanja Barang Pemberian Bantuan Operasional dalam bentuk uang,02-01-23 4:49,02-01-23 4:49
+90,521234,Belanja Barang Pemberian Penghargaan dalam bentuk barang,02-01-23 4:49,02-01-23 4:49
+91,521241,Belanja Barang Non Operasional - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+92,521252,Belanja Peralatan dan Mesin - Ekstrakomptabel,02-01-23 4:49,02-01-23 4:49
+93,521253,Belanja Gedung dan Bangunan - Ekstrakomptabel,02-01-23 4:49,02-01-23 4:49
+94,521254,Belanja Aset Tetap Lainnya - Ekstrakomptabel,02-01-23 4:49,02-01-23 4:49
+95,521511,Belanja Barang Pengganti PPN Dalam Rangka Hibah MCC,02-01-23 4:49,02-01-23 4:49
+96,521512,Belanja Barang Pengganti PPh Dalam Rangka Hibah MCC,02-01-23 4:49,02-01-23 4:49
+97,521513,Belanja Barang Pengganti Pajak Lainnya Dalam Rangka Hibah MCC,02-01-23 4:49,02-01-23 4:49
+98,521711,Belanja Kontribusi pada Organisasi Internasional dan Trust Fund,02-01-23 4:49,02-01-23 4:49
+99,521721,Belanja Kontribusi Dana Dukungan Kelayakan (Viability Gap Fund),02-01-23 4:49,02-01-23 4:49
+100,521723,Belanja Ketersediaan Layanan (Availability Payment),02-01-23 4:49,02-01-23 4:49
+101,521724,Belanja Kompensasi Finansial Penjamin Infrastruktur,02-01-23 4:49,02-01-23 4:49
+102,521725,Belanja Regres Penjaminan Infrastruktur,02-01-23 4:49,02-01-23 4:49
+103,521811,Belanja Barang Persediaan Barang Konsumsi,02-01-23 4:49,02-01-23 4:49
+104,521812,Belanja Barang Persediaan Amunisi,02-01-23 4:49,02-01-23 4:49
+105,521813,"Belanja Barang Persediaan Pita Cukai, Meterai dan Leges",02-01-23 4:49,02-01-23 4:49
+106,521821,Belanja Barang Persediaan bahan baku,02-01-23 4:49,02-01-23 4:49
+107,521822,Belanja Barang Persediaan barang dalam proses,02-01-23 4:49,02-01-23 4:49
+108,521831,Belanja Barang Persediaan untuk tujuan strategis/berjaga-jaga,02-01-23 4:49,02-01-23 4:49
+109,521832,Belanja Barang Persediaan Lainnya,02-01-23 4:49,02-01-23 4:49
+110,521841,Belanja Barang Persediaan - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+111,522111,Belanja Langganan Listrik,02-01-23 4:49,02-01-23 4:49
+112,522112,Belanja Langganan Telepon,02-01-23 4:49,02-01-23 4:49
+113,522113,Belanja Langganan Air,02-01-23 4:49,02-01-23 4:49
+114,522119,Belanja Langganan Daya dan Jasa Lainnya,02-01-23 4:49,02-01-23 4:49
+115,522121,Belanja Jasa Pos dan Giro,02-01-23 4:49,02-01-23 4:49
+116,522131,Belanja Jasa Konsultan,02-01-23 4:49,02-01-23 4:49
+117,522141,Belanja Sewa,02-01-23 4:49,02-01-23 4:49
+118,522151,Belanja Jasa Profesi,02-01-23 4:49,02-01-23 4:49
+119,522171,Belanja Fee Pelayanan Bank/Pos Persepsi,02-01-23 4:49,02-01-23 4:49
+120,522172,Belanja Jasa Pelayanan Perbendaharaan,02-01-23 4:49,02-01-23 4:49
+121,522191,Belanja Jasa Lainnya,02-01-23 4:49,02-01-23 4:49
+122,522192,Belanja Jasa - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+123,523111,Belanja Pemeliharaan Gedung dan Bangunan,02-01-23 4:49,02-01-23 4:49
+124,523112,Belanja Barang Persediaan Pemeliharaan Gedung dan Bangunan,02-01-23 4:49,02-01-23 4:49
+125,523113,Belanja Asuransi Gedung dan Banguna,02-01-23 4:49,02-01-23 4:49
+126,523119,Belanja Pemeliharaan Gedung dan Bangunan Lainnya,02-01-23 4:49,02-01-23 4:49
+127,523121,Belanja Pemeliharaan Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+128,523122,Belanja Bahan Bakar Minyak dan Pelumas (BMP) dan Pelumas Khusus Non Pertamina,02-01-23 4:49,02-01-23 4:49
+129,523123,Belanja Barang Persediaan Pemeliharaan Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+130,523129,Belanja Pemeliharaan Peralatan dan Mesin Lainnya,02-01-23 4:49,02-01-23 4:49
+131,523191,Belanja Barang Persediaan Pemeliharaan Lainnya,02-01-23 4:49,02-01-23 4:49
+132,523199,Belanja Pemeliharaan Lainnya,02-01-23 4:49,02-01-23 4:49
+133,524111,Belanja Perjalanan Dinas Biasa,02-01-23 4:49,02-01-23 4:49
+134,524112,Belanja Perjalanan Dinas Tetap,02-01-23 4:49,02-01-23 4:49
+135,524113,Belanja Perjalanan Dinas Dalam Kota,02-01-23 4:49,02-01-23 4:49
+136,524114,Belanja Perjalanan Dinas Paket Meeting Dalam Kota,02-01-23 4:49,02-01-23 4:49
+137,524115,Belanja Perjalanan Dinas - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+138,524119,Belanja Perjalanan Dinas Paket Meeting Luar Kota,02-01-23 4:49,02-01-23 4:49
+139,524211,Belanja Perjalanan Dinas Biasa - Luar Negeri,02-01-23 4:49,02-01-23 4:49
+140,524212,Belanja Perjalanan Dinas Tetap - Luar Negeri,02-01-23 4:49,02-01-23 4:49
+141,524219,Belanja Perjalanan Dinas Lainnya - Luar Negeri,02-01-23 4:49,02-01-23 4:49
+142,525111,Belanja Gaji dan Tunjangan,02-01-23 4:49,02-01-23 4:49
+143,525112,Belanja Barang,02-01-23 4:49,02-01-23 4:49
+144,525113,Belanja Jasa,02-01-23 4:49,02-01-23 4:49
+145,525114,Belanja Pemeliharaan,02-01-23 4:49,02-01-23 4:49
+146,525115,Belanja Perjalanan,02-01-23 4:49,02-01-23 4:49
+147,525116,Belanja atas Pengelolaan Endowment Fund,02-01-23 4:49,02-01-23 4:49
+148,525117,Belanja Pengelolaan Dana Perkebunan Kelapa Sawit,02-01-23 4:49,02-01-23 4:49
+149,525118,Belanja Ketersediaan Layanan BLU,02-01-23 4:49,02-01-23 4:49
+150,525119,Belanja Penyediaan Barang dan Jasa BLU Lainnya,02-01-23 4:49,02-01-23 4:49
+151,525121,Belanja Barang Persediaan Barang Konsumsi - BLU,02-01-23 4:49,02-01-23 4:49
+152,525122,Belanja Barang Persediaan Amunisi - BLU,02-01-23 4:49,02-01-23 4:49
+153,525123,Belanja Barang Persediaan Pemeliharaan - BLU,02-01-23 4:49,02-01-23 4:49
+154,525124,"Belanja Barang Persediaan Pita Cukai, Materai dan Leges - BLU",02-01-23 4:49,02-01-23 4:49
+155,525151,Belanja Pengelolaan Dana Program Lingkungan Hidup,02-01-23 4:49,02-01-23 4:49
+156,525152,Belanja Barang BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+157,525153,Belanja Barang Persediaan BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+158,525154,Belanja Jasa BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+159,525155,Belanja Pemeliharaan BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+160,525156,Belanja Perjalanan BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+161,525162,Belanja Peralatan dan Mesin - Ekstrakomptabel BLU,02-01-23 4:49,02-01-23 4:49
+162,525163,Belanja Gedung dan Bangunan - Ekstrakomptabel BLU,02-01-23 4:49,02-01-23 4:49
+163,525164,Belanja Aset Tetap Lainnya - Ekstrakomptabel BLU,02-01-23 4:49,02-01-23 4:49
+164,531111,Belanja Modal Tanah,02-01-23 4:49,02-01-23 4:49
+165,531112,Belanja Modal Pembebasan Tanah,02-01-23 4:49,02-01-23 4:49
+166,531113,Belanja Modal Pembayaran Honor Tim Tanah,02-01-23 4:49,02-01-23 4:49
+167,531114,Belanja Modal Pembuatan Sertifikat Tanah,02-01-23 4:49,02-01-23 4:49
+168,531115,Belanja Modal Pengurukan dan Pematangan Tanah,02-01-23 4:49,02-01-23 4:49
+169,531116,Belanja Modal Biaya Pengukuran Tanah,02-01-23 4:49,02-01-23 4:49
+170,531117,Belanja Modal Perjalanan Pengadaan Tanah,02-01-23 4:49,02-01-23 4:49
+171,532111,Belanja Modal Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+172,532112,Belanja Modal Bahan Baku Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+173,532114,Belanja Modal Sewa Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+174,532115,Belanja Modal Perencanaan dan Pengawasan Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+175,532116,Belanja Modal Perijinan Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+176,532117,Belanja Modal Pemasangan Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+177,532118,Belanja Modal Perjalanan Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+178,532119,Belanja Modal Peralatan dan Mesin â€“ Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+179,532121,Belanja Penambahan Nilai Peralatan dan Mesin,02-01-23 4:49,02-01-23 4:49
+180,533111,Belanja Modal Gedung dan Bangunan,02-01-23 4:49,02-01-23 4:49
+181,533112,Belanja Modal Bahan Baku Gedung dan Bangunan,02-01-23 4:49,02-01-23 4:49
+182,533114,Belanja Modal Sewa Peralatan Gedung dan Bangunan,02-01-23 4:49,02-01-23 4:49
+183,533115,Belanja Modal Perencanaan dan Pengawasan Gedung dan Bangunan,02-01-23 4:49,02-01-23 4:49
+184,533116,Belanja Modal Perizinan Gedung dan Bangunan,02-01-23 4:49,02-01-23 4:49
+185,536112,Belanja Modal Bahan Baku Aset Tetap Lainnya/ Aset Lainnya,02-01-23 4:49,02-01-23 4:49
+186,536113,Belanja Modal Sewa Aset Tetap Lainnya/ Aset Lainnya,02-01-23 4:49,02-01-23 4:49
+187,536114,Belanja Modal Upah Tenaga Kerja dan Honor Pengelola Teknis Aset Tetap Lainnya/ Aset Lainnya,02-01-23 4:49,02-01-23 4:49
+188,536115,Belanja Modal Perencanaan dan Pengawasan Aset Tetap Lainnya/ Aset lainnya,02-01-23 4:49,02-01-23 4:49
+189,536116,Belanja Modal Perizinan Aset Tetap Lainnya/ Aset Lainnya,02-01-23 4:49,02-01-23 4:49
+190,536117,Belanja Modal Perjalanan Aset Tetap Lainnya/ Aset Lainnya,02-01-23 4:49,02-01-23 4:49
+191,536118,Belanja Modal Lainnya â€“ Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+192,536121,Belanja Penambahan Nilai Aset Tetap Lainnya dan/atau Aset Lainnya,02-01-23 4:49,02-01-23 4:49
+193,537111,Belanja Modal Tanah - BLU,02-01-23 4:49,02-01-23 4:49
+194,537112,Belanja Modal Peralatan dan Mesin - BLU,02-01-23 4:49,02-01-23 4:49
+195,537113,Belanja Modal Gedung dan Bangunan - BLU,02-01-23 4:49,02-01-23 4:49
+196,537114,"Belanja Modal Jalan, Irigasi dan Jaringan - BLU",02-01-23 4:49,02-01-23 4:49
+197,537115,Belanja Modal Lainnya - BLU,02-01-23 4:49,02-01-23 4:49
+198,537122,Belanja Modal Peralatan dan Mesin BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+199,537123,Belanja Modal Gedung dan Bangunan BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+200,537125,Belanja Modal Lainnya BLU - Penanganan Pandemi COVID-19,02-01-23 4:49,02-01-23 4:49
+201,523133,Belanja Pemeliharaan Jaringan,18-01-23 1:26,18-01-23 1:26
