@@ -32,12 +32,23 @@ data operasional hanya untuk mengisi pagu; pengisian database lama memerlukan
 proses terpisah yang memeriksa kecocokan item dan tidak menimpa pagu yang sudah
 diubah pengguna.
 
+## Realisasi simulasi 2026
+
+Jalankan `npm.cmd run db:seed:realisasi -- --env development` setelah migrasi
+dan setelah data master 2026 tersedia. Pada database lokal yang sudah berisi
+data master, cukup jalankan perintah realisasi.
+
+Seed membuat empat surat tugas beserta invoice perjalanan, peserta, dan rincian
+biaya, serta empat invoice nonperjalanan. Nomor invoice memakai akhiran
+`/INV/SIM-2026` agar mudah ditemukan. Menjalankan ulang seed pada dataset yang
+sudah lengkap tidak menggandakan invoice.
+
 ## User dan divisi
 
 | Username | Role | DivisionId |
 | --- | --- | --- |
 | superAdmin | superAdmin | 1 |
-| admin | admin | 1 |
+| admin | kpa | 1 |
 | operator | operator | 1 |
 | staff1 | staff | 1 |
 | staff2 | staff | 2 |
@@ -45,11 +56,15 @@ diubah pengguna.
 | staff4 | staff | 4 |
 | staff5 | staff | 5 |
 | staff6 | staff | 6 |
+| ppk1 | ppk | 1 |
+| ppk2 | ppk | 2 |
+| ppk3 | ppk | 3 |
 
 Semua user menggunakan password awal sementara `12345`. Hash bcrypt disimpan
 langsung di `data/users.json` dan dimasukkan apa adanya oleh seeder, tanpa
 hash ulang atau variabel environment.
-NIP, pangkat, dan golongan dibiarkan kosong karena belum diberikan.
+NIP, pangkat, dan golongan pada akun di atas adalah data simulasi. NIP memakai
+akhiran `000` untuk menandai nomor fiktif.
 Divisi: 1 Tata Usaha, 2 Inspeksi, 3 Sertifikasi, 4 Penindakan, 5 Pengujian,
 6 Penindakan. Nama divisi 4 dan 6 mengikuti permintaan, dengan ID berbeda.
 

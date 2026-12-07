@@ -1,5 +1,5 @@
 'use strict';
-const { entities } = require('./budgetDraft');
+const { entities, fundTypes } = require('./budgetDraft');
 function resolveSnapshot(snapshot, mapping) {
     const result = structuredClone(snapshot);
     for (const entity of entities) for (const row of result[entity]) {
@@ -25,6 +25,7 @@ function buildTree(snapshot, accounts, year) {
         if (parent) parent.children.push(node); else roots.push(node);
     }
     const groups = new Map();
+    const funds = new Map();
     for (const row of snapshot.Item) {
         const parentType = [...entities].reverse().find(type => type !== 'Item' && row[`${type}Id`] != null);
         const parent = parentType && nodes.get(key(parentType, row[`${parentType}Id`]));
@@ -35,11 +36,19 @@ function buildTree(snapshot, accounts, year) {
             groups.set(groupKey, group);
             (parent ? parent.children : roots).push(group);
         }
-        groups.get(groupKey).children.push({ ...row, type: 'Item', totalAmount: row.amount == null ? null : String(row.amount), itemCount: 1, missingAmountCount: row.amount == null ? 1 : 0 });
+        const fundType = fundTypes.includes(row.fundType) ? row.fundType : null;
+        const fundKey = groupKey + ':Fund:' + fundType;
+        if (!funds.has(fundKey)) {
+            const fund = { type: 'Fund', id: fundType, name: fundType ?? 'Sumber dana belum diisi', children: [] };
+            funds.set(fundKey, fund);
+            groups.get(groupKey).children.push(fund);
+        }
+        funds.get(fundKey).children.push({ ...row, type: 'Item', totalAmount: row.amount == null ? null : String(row.amount), totalBlocked: String(row.blockedAmount ?? 0), itemCount: 1, missingAmountCount: row.amount == null ? 1 : 0 });
     }
     function total(node) {
         if (node.type === 'Item') return;
         node.children.forEach(total);
+        node.totalBlocked = node.children.reduce((sum, child) => sum + BigInt(child.totalBlocked), 0n).toString();
         node.itemCount = node.children.reduce((sum, child) => sum + child.itemCount, 0);
         node.missingAmountCount = node.children.reduce((sum, child) => sum + child.missingAmountCount, 0);
         node.totalAmount = node.missingAmountCount ? null : node.children.reduce((sum, child) => sum + BigInt(child.totalAmount), 0n).toString();
@@ -47,6 +56,6 @@ function buildTree(snapshot, accounts, year) {
     const filtered = year ? roots.filter(row => row.type === 'Output' && String(row.year) === String(year)) : roots;
     const summary = { type: 'Summary', children: filtered };
     total(summary);
-    return { totalAmount: summary.totalAmount, itemCount: summary.itemCount, missingAmountCount: summary.missingAmountCount, outputs: filtered };
+    return { totalAmount: summary.totalAmount, totalBlocked: summary.totalBlocked, itemCount: summary.itemCount, missingAmountCount: summary.missingAmountCount, outputs: filtered };
 }
 module.exports = { buildTree, resolveSnapshot };

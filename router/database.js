@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const controller = require('../controller/database');
-const { staffMiddleware } = require('../middleware/roleMiddleware');
-router.use(staffMiddleware);
+const { requirePermission } = require('../middleware/roleMiddleware');
+router.use(requirePermission('budget.read'));
 router.use(require('../middleware/budgetMasterReadOnly'));
 
 router.get('/realization-tree', controller.getRealizationTree);

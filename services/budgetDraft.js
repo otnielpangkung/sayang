@@ -4,9 +4,10 @@ const fields = {
     SubOutput: ['name', 'OutputId'],
     Komponen: ['name', 'OutputId', 'SubOutputId'],
     SubKomponen: ['name', 'OutputId', 'SubOutputId', 'KomponenId'],
-    Item: ['name', 'OutputId', 'SubOutputId', 'KomponenId', 'SubKomponenId', 'AccountId', 'amount', 'fundType']
+    Item: ['name', 'OutputId', 'SubOutputId', 'KomponenId', 'SubKomponenId', 'AccountId', 'amount', 'volumeFormula', 'unitPrice', 'blockedAmount', 'fundType']
 };
 const entities = Object.keys(fields);
+const fundTypes = ['RM', 'PNP'];
 function fail(message, status = 400) { throw Object.assign(new Error(message), { status }); }
 function diff(before, after) {
     return entities.flatMap(entity => {
@@ -19,11 +20,48 @@ function diff(before, after) {
         });
     });
 }
+const maxAmount = 9223372036854775807n;
+function money(value, label) {
+    if ((typeof value === 'number' && !Number.isSafeInteger(value))
+        || !/^\d+$/.test(String(value)) || BigInt(value) > maxAmount) {
+        fail(label + ' harus bilangan bulat nonnegatif dalam rentang BIGINT');
+    }
+    return BigInt(value);
+}
+
+function normalizeItem(values) {
+    if (values.amount != null) values.amount = money(values.amount, 'Pagu').toString();
+    if (values.blockedAmount != null) values.blockedAmount = money(values.blockedAmount, 'Blokir').toString();
+    if (values.volumeFormula == null && values.unitPrice == null) return;
+    const formula = values.volumeFormula;
+    if (typeof formula !== 'string' || formula.length > 255) fail('Rumus volume tidak valid');
+    const factors = formula.trim().replace(/^\[(.*)\]$/, '$1').split(/\s+[xX×]\s+/);
+    if (factors.length > 3) fail('Isi maksimal tiga faktor volume');
+    let numerator = money(values.unitPrice, 'Harga satuan');
+    let denominator = 1n;
+    for (const factor of factors) {
+        const match = /^(\d+)(?:[.,](\d+))?(?:\s+[A-Za-z][A-Za-z0-9._-]*)?$/.exec(factor.trim());
+        if (!match) fail('Isi rumus volume seperti [1 OR x 1 HR x 1 KL]');
+        const fraction = match[2] || '';
+        const quantity = BigInt(match[1] + fraction);
+        if (quantity === 0n) fail('Faktor volume harus lebih besar dari nol');
+        numerator *= quantity;
+        denominator *= 10n ** BigInt(fraction.length);
+    }
+    if (numerator % denominator !== 0n) fail('Pagu hasil perhitungan harus dalam rupiah bulat');
+    values.volumeFormula = '[' + factors.map(factor => factor.trim()).join(' x ') + ']';
+    values.unitPrice = money(values.unitPrice, 'Harga satuan').toString();
+    values.amount = money(numerator / denominator, 'Pagu').toString();
+}
+
 function validate(snapshot) {
     for (const entity of entities) for (const row of snapshot[entity]) {
         if (typeof row.name !== 'string' || !row.name.trim() || row.name.length > 255) fail('name wajib diisi, maksimal 255 karakter');
         if (entity === 'Output' && !/^\d{4}$/.test(row.year)) fail('year harus empat digit');
-        if (entity === 'Item' && (!/^\d+$/.test(String(row.amount)) || BigInt(row.amount) > 9223372036854775807n)) fail('amount harus bilangan bulat nonnegatif dalam rentang BIGINT');
+        if (entity === 'Item') {
+            const amount = money(row.amount, 'Pagu');
+            if (money(row.blockedAmount ?? 0, 'Blokir') > amount) fail('Blokir tidak boleh melebihi pagu');
+        }
         for (const field of fields[entity].filter(key => key.endsWith('Id') && key !== 'AccountId')) {
             if (row[field] == null) continue;
             const parentEntity = field.slice(0, -2);
@@ -60,14 +98,23 @@ function mutate(snapshot, operations) {
             for (const key of Object.keys(values).filter(key => key.endsWith('Id'))) {
                 if (values[key] !== null && (!Number.isSafeInteger(values[key]) || values[key] === 0 || (key === 'AccountId' && values[key] < 0))) fail(`${key} tidak valid`);
             }
-            if (entity === 'Item' && values.amount !== undefined) {
-                if (typeof values.amount === 'number' && !Number.isSafeInteger(values.amount)) fail('Kirim amount besar sebagai string');
-                values.amount = String(values.amount);
+            const updated = { ...row, id, ...values };
+            for (const key of fields[entity].filter(field => field.endsWith('Id'))) {
+                if ((!row || row[key] != null) && updated[key] == null) fail(`${entity}.${key} wajib diisi`);
             }
-            if (row) Object.assign(row, values); else next[entity].push({ id, ...values });
+            if (entity === 'Item') {
+                if ((!row || 'fundType' in values) && !fundTypes.includes(updated.fundType)) {
+                    fail('Pilih sumber dana RM atau PNP');
+                }
+                if (row?.volumeFormula && (updated.volumeFormula == null || updated.unitPrice == null)) {
+                    fail('Rumus volume dan harga satuan wajib diisi untuk item ini');
+                }
+                normalizeItem(updated);
+            }
+            if (row) Object.assign(row, updated); else next[entity].push(updated);
         }
     }
     validate(next);
     return next;
 }
-module.exports = { fields, entities, diff, mutate, fail };
+module.exports = { fields, entities, fundTypes, diff, mutate, fail };

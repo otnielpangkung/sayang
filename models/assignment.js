@@ -13,6 +13,7 @@ module.exports = (sequelize, DataTypes) => {
       Assignment.belongsTo(models.User);
       Assignment.belongsTo(models.Division);
       Assignment.belongsTo(models.Invoice);
+      Assignment.belongsTo(models.Output);
       Assignment.hasMany(models.Personal)
       Assignment.hasMany(models.PersonalCost)
       // define association here
@@ -29,9 +30,12 @@ module.exports = (sequelize, DataTypes) => {
     endDate: DataTypes.STRING,
     ppk: DataTypes.INTEGER,
     account: DataTypes.STRING,
+    mak: DataTypes.STRING,
+    OutputId: DataTypes.INTEGER,
     UserId: DataTypes.INTEGER,
     DivisionId: DataTypes.INTEGER,
     InvoiceId: DataTypes.INTEGER,
+    closedAt: DataTypes.DATE,
     isApproved: DataTypes.BOOLEAN
   }, {
     sequelize,

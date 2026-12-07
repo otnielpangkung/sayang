@@ -16,8 +16,22 @@ test('810 item dihitung sekali dan total sesuai PDF di semua tingkat', () => {
     assert.equal(sub.totalAmount, '245897000');
     assert.ok(sub.children.every(row => row.type === 'Account'));
     assert.equal(sub.children.find(row => row.id === 123).totalAmount, '220941000');
-    assert.equal(sub.children.find(row => row.id === 123).children.length, 2);
+    assert.equal(sub.children.find(row => row.id === 123).children.flatMap(fund => fund.children).length, 2);
     assert.equal(buildTree(snapshot, accounts, '2025').itemCount, 0);
+});
+test('akun memisahkan rincian berdasarkan sumber dana tanpa mengubah total', () => {
+    const data = {
+        Output: [{ id: 1, year: '2026' }], SubOutput: [], Komponen: [], SubKomponen: [],
+        Item: [
+            { id: 1, OutputId: 1, AccountId: 1, amount: '500', fundType: 'RM' },
+            { id: 2, OutputId: 1, AccountId: 1, amount: '300', fundType: 'PNP' },
+            { id: 3, OutputId: 1, AccountId: 1, amount: '200', fundType: 'RM' }
+        ]
+    };
+    const account = buildTree(data, []).outputs[0].children[0];
+    assert.equal(account.totalAmount, '1000');
+    assert.deepEqual(account.children.map(fund => [fund.id, fund.totalAmount, fund.children.length]),
+        [['RM', '700', 2], ['PNP', '300', 1]]);
 });
 test('akun yang sama di subkomponen berbeda tidak digabung', () => {
     const tree = buildTree(snapshot, accounts);

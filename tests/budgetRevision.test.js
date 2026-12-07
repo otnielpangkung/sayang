@@ -25,7 +25,7 @@ test('hapus induk menghapus semua turunan termasuk item berelasi langsung', () =
 test('ID sementara dan jumlah BIGINT tetap presisi', () => {
     const after = mutate(base(), [
         { entity: 'SubKomponen', action: 'add', id: -1, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3 } },
-        { entity: 'Item', action: 'add', id: -2, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: -1, amount: '9007199254740993' } }
+        { entity: 'Item', action: 'add', id: -2, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: -1, AccountId: 1, amount: '9007199254740993', fundType: 'RM' } }
     ]);
     assert.equal(after.Item[1].amount, '9007199254740993');
     assert.equal(after.Item[1].SubKomponenId, -1);
@@ -36,17 +36,42 @@ test('menolak hierarki tidak konsisten dan pagu tidak valid', () => {
     }
 });
 
+test('pagu dihitung dari faktor volume dan harga satuan, dengan blokir opsional', () => {
+    const data = { volumeFormula: '[2 OR x 1,5 HR x 1 KL]', unitPrice: '2500', blockedAmount: '500' };
+    const operation = { entity: 'Item', action: 'update', id: 5, data };
+    assert.equal(mutate(base(), [operation]).Item[0].amount, '7500');
+    assert.equal(mutate(base(), [operation]).Item[0].blockedAmount, '500');
+    assert.throws(() => mutate(base(), [{ ...operation, data: { ...data, blockedAmount: '7501' } }]), /Blokir/);
+    assert.throws(() => mutate(base(), [{ ...operation, data: { ...data, unitPrice: '1', volumeFormula: '[1,5 HR]' } }]), /rupiah bulat/);
+});
+
+test('detail baru mewajibkan RM atau PNP dan menerima satu faktor volume', () => {
+    const operation = { entity: 'Item', action: 'add', id: -1, data: {
+        name: 'Detail PNP', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: 4, AccountId: 1,
+        volumeFormula: '[2 HR]', unitPrice: '1500'
+    } };
+    assert.throws(() => mutate(base(), [operation]), /RM atau PNP/);
+    operation.data.fundType = 'PNP';
+    assert.equal(mutate(base(), [operation]).Item.at(-1).amount, '3000');
+    for (const field of ['OutputId', 'SubOutputId', 'KomponenId', 'SubKomponenId', 'AccountId']) {
+        assert.throws(() => mutate(base(), [{ ...operation, data: { ...operation.data, [field]: null } }]), /wajib diisi/);
+    }
+    operation.data.volumeFormula = '[1 OR x 1 HR x 1 KL x 1 PK]';
+    assert.throws(() => mutate(base(), [operation]), /maksimal tiga/);
+});
+
 // Controller diuji memakai adapter transaksi in-memory, tanpa mengakses database lokal.
 const modelPath = require.resolve('../models');
 const original = require.cache[modelPath];
 const record = { id: 1, status: 'draft', version: 1, before: base(), after: base(), toJSON() { return { ...this }; }, async update(values) { Object.assign(this, values); } };
 let used = false;
+let realized = '0';
 const windowState = { isOpen: true, async update(values) { Object.assign(this, values); } };
 const writes = [];
 let historyOptions;
 const fake = {
     Sequelize: { Op: { in: Symbol('in'), gte: Symbol('gte'), lt: Symbol('lt') }, Transaction: { ISOLATION_LEVELS: { SERIALIZABLE: 'SERIALIZABLE' } } },
-    sequelize: { transaction: async (_, callback) => callback({ LOCK: { UPDATE: 'UPDATE' } }) },
+    sequelize: { query: async () => [[{ id: 5, totalRealized: realized }]], transaction: async (_, callback) => callback({ LOCK: { UPDATE: 'UPDATE' } }) },
     BudgetRevision: { findByPk: async () => record, max: async () => 2, findOne: async () => record,
         findAndCountAll: async options => { historyOptions = options; return { rows: [], count: 0 }; } },
     BudgetRevisionWindow: { findByPk: async () => windowState },
@@ -75,7 +100,24 @@ test('save menolak hapus induk yang memiliki realisasi dan tidak menulis master'
     assert.equal(record.after.Item.length, 1);
     assert.equal(writes.length, 0);
 });
+test('simpan dan terapkan menolak blokir yang menyisakan pagu di bawah realisasi', async () => {
+    const operations = [{ entity: 'Item', action: 'update', id: 5, data: { blockedAmount: '300' } }];
+    used = false;
+    realized = '800';
+    try {
+        const save = await call(controller.save, { version: 1, operations });
+        assert.equal(save.status, 409);
+        record.after = mutate(base(), operations);
+        const apply = await call(controller.apply, { version: 1 });
+        assert.equal(apply.status, 409);
+        assert.equal(writes.length, 0);
+    } finally {
+        realized = '0';
+        record.after = base();
+    }
+});
 test('apply memeriksa ulang realisasi yang muncul setelah draft disimpan', async () => {
+    used = true;
     record.after = mutate(base(), [{ entity: 'Komponen', action: 'delete', id: 3 }]);
     const result = await call(controller.apply, { version: 1 });
     assert.equal(result.status, 409);
@@ -93,7 +135,7 @@ test('apply memetakan ID sementara menjadi ID master dan menutup draft', async (
     record.before = base();
     record.after = mutate(base(), [
         { entity: 'SubKomponen', action: 'add', id: -1, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3 } },
-        { entity: 'Item', action: 'add', id: -2, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: -1, amount: '20' } }
+        { entity: 'Item', action: 'add', id: -2, data: { name: 'Baru', OutputId: 1, SubOutputId: 2, KomponenId: 3, SubKomponenId: -1, AccountId: 1, amount: '20', fundType: 'RM' } }
     ]);
     const result = await call(controller.apply, { version: 1 });
     assert.equal(result.status, 200);
@@ -118,13 +160,12 @@ test('masa revisi tertutup menolak create/save/apply tanpa mengubah draft atau m
     assert.equal(record.version, previousVersion);
     assert.equal(writes.length, previousWrites);
 });
-test('operator tidak dapat membuka masa revisi, admin bisa membuka dan menutup', async () => {
-    assert.equal((await call(controller.openWindow, {})).status, 403);
+test('masa revisi bisa dibuka dan ditutup oleh pengguna yang lolos middleware izin', async () => {
     assert.equal(windowState.isOpen, false);
-    assert.equal((await call(controller.openWindow, {}, 'admin')).status, 200);
+    assert.equal((await call(controller.openWindow, {}, 'kpa')).status, 200);
     assert.equal(windowState.isOpen, true);
     assert.equal(windowState.openedBy, 1);
-    assert.equal((await call(controller.openWindow, {}, 'admin')).status, 409);
+    assert.equal((await call(controller.openWindow, {}, 'kpa')).status, 409);
     assert.equal((await call(controller.closeWindow, {}, 'superAdmin')).status, 200);
     assert.equal(windowState.isOpen, false);
     assert.equal(windowState.closedBy, 1);
@@ -151,7 +192,7 @@ test('riwayat memfilter Maret berdasarkan waktu penerapan UTC+08 dan membatasi h
     assert.equal(historyOptions.where.status, 'applied');
     assert.equal(historyOptions.limit, 10);
     assert.equal(historyOptions.offset, 10);
-    assert.deepEqual(historyOptions.order, [['applicationNumber', 'DESC']]);
+    assert.deepEqual(historyOptions.order, [['appliedAt', 'DESC'], ['id', 'DESC']]);
     assert.equal(historyOptions.where.appliedAt[fake.Sequelize.Op.gte].toISOString(), '2026-02-28T16:00:00.000Z');
     assert.equal(historyOptions.where.appliedAt[fake.Sequelize.Op.lt].toISOString(), '2026-03-31T16:00:00.000Z');
 });
@@ -164,7 +205,9 @@ test('anggaran historis menggunakan snapshot ID master dan nama akun saat apply'
     const result = await call(controller.historicalBudget, {}, 'staff', { year: '2026' });
     assert.equal(result.status, 200);
     const subcomponents = result.payload.data.budget.outputs[0].children[0].children[0].children;
-    const newItem = subcomponents.find(row => row.id === 100).children[0].children[0];
+    const fund = subcomponents.find(row => row.id === 100).children[0].children[0];
+    assert.equal(fund.id, 'RM');
+    const newItem = fund.children[0];
     assert.equal(newItem.id, 100);
     assert.equal(result.payload.data.budget.totalAmount, '1020');
     assert.equal(subcomponents[0].children[0].name, 'Akun lama');

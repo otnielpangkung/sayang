@@ -2,23 +2,23 @@
 
 API tabel anggaran dan riwayat penerapan dijelaskan di [budget-tree-history.md](budget-tree-history.md). Pemetaan ID dari apply kini disimpan permanen bersama snapshot historis.
 
-Jalankan `npm run db:migrate` sebelum memakai endpoint baru. Semua endpoint memerlukan autentikasi (Bearer token atau access_token). Role minimum: staff untuk membaca, operator untuk membuat/menyimpan/membatalkan draft, admin untuk apply dan membuka/menutup masa revisi. Role lebih tinggi memperoleh akses role di bawahnya.
+Jalankan `npm run db:migrate` sebelum memakai endpoint baru. Semua endpoint memerlukan autentikasi (Bearer token atau access_token) dan [izin per tindakan](role-permissions.md). Gunakan `budgetRevisions.read` untuk membaca, `budgetRevisions.create`, `budgetRevisions.update`, dan `budgetRevisions.cancel` untuk mengelola draft, serta `budgetRevisions.apply` untuk menerapkan revisi.
 
 Revisi menyimpan snapshot seluruh master Output, SubOutput, Komponen, SubKomponen, dan Item, lintas tahun. Account tetap berupa referensi master. Draft tidak mengubah master. Endpoint pembacaan master tetap tersedia; endpoint tambah/ubah/hapus langsung di `/database` sekarang ditolak (409), termasuk saat masa revisi dibuka. Frontend harus memakai draft lalu apply. Jika master berubah sejak draft dibuat (misalnya lewat revisi lain), penerapan ditolak (409) dan revisi harus dibuat ulang dari master terbaru.
 
 ## Masa revisi
 
-Migrasi menyiapkan masa revisi dengan keadaan awal **ditutup**. Berlaku global untuk seluruh tahun, mengikuti cakupan draft saat ini. Admin atau superAdmin membuka/menutup secara manual; belum ada jadwal tanggal otomatis.
+Migrasi menyiapkan masa revisi dengan keadaan awal **ditutup**. Berlaku global untuk seluruh tahun, mengikuti cakupan draft saat ini. Pengguna dengan izin `budgetRevisions.manageWindow` membuka dan menutup masa revisi secara manual.
 
 | Method | Path | Kegunaan |
 | --- | --- | --- |
 | GET | /budget-revisions/window | Melihat status buka/tutup |
-| POST | /budget-revisions/window/open | Admin/superAdmin membuka masa revisi, tanpa body |
-| POST | /budget-revisions/window/close | Admin/superAdmin menutup masa revisi, tanpa body |
+| POST | /budget-revisions/window/open | Membuka masa revisi dengan izin `budgetRevisions.manageWindow`, tanpa body |
+| POST | /budget-revisions/window/close | Menutup masa revisi dengan izin `budgetRevisions.manageWindow`, tanpa body |
 
-Saat dibuka, pengguna terautentikasi dapat membuat draft, menyimpan perubahan, dan apply. Saat ditutup, ketiga tindakan itu ditolak (409). Draft tetap tersimpan, dapat dilihat atau dibatalkan, dan bisa dilanjutkan saat masa revisi dibuka kembali. Pembacaan master serta pencatatan invoice/perjalanan dinas tidak diblokir oleh aturan masa revisi.
+Saat dibuka, pengguna dengan izin terkait dapat membuat draft, menyimpan perubahan, dan menerapkan revisi. Saat ditutup, ketiga tindakan itu ditolak (409). Draft tetap tersimpan, dapat dilihat atau dibatalkan, dan bisa dilanjutkan saat masa revisi dibuka kembali. Pembacaan master serta pencatatan invoice/perjalanan dinas tidak diblokir oleh aturan masa revisi.
 
-Alur: admin buka masa revisi → buat draft → edit dan simpan selama beberapa hari → periksa perubahan → apply → admin tutup masa revisi. Menutup masa revisi tidak otomatis menerapkan atau membatalkan draft. Apply tidak otomatis menutup masa revisi.
+Buka masa revisi, buat dan simpan draft, periksa perubahan, terapkan revisi, lalu tutup masa revisi. Menutup masa revisi tidak otomatis menerapkan atau membatalkan draft. Apply tidak otomatis menutup masa revisi.
 
 Pengecekan status dan mutasi draft/apply memakai kunci baris pengaturan dalam transaksi yang sama. Jika penutupan bersamaan dengan penyimpanan/apply, transaksi diselesaikan sesuai urutan penguncian sehingga perubahan yang telah selesai sebelum penutupan tetap sah. Status menyimpan waktu dan pengguna pembuka/penutup terakhir, bukan daftar riwayat seluruh masa revisi.
 

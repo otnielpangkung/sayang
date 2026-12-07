@@ -11,6 +11,7 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       User.belongsTo(models.Division);
+      User.belongsTo(models.Role, { foreignKey: 'roleId' });
       User.hasMany(models.Invoice);
       User.hasMany(models.Assignment)
       // define association here
@@ -24,7 +25,7 @@ module.exports = (sequelize, DataTypes) => {
     golongan: DataTypes.STRING,
     password: DataTypes.STRING,
     DivisionId: DataTypes.INTEGER,
-    role: DataTypes.STRING
+    roleId: { type: DataTypes.INTEGER, allowNull: false }
   }, {
     sequelize,
     modelName: 'User',

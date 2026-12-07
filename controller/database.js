@@ -4,94 +4,58 @@ const { Op } = require('sequelize');
 // Report
 exports.getRealizationTree = async (req, res) => {
     try {
-        const data = await Output.findAll({
-            attributes: [
-                'id',
-                'name',
-                'year',
-                [
-                    sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('SubOutputs.Komponens.SubKomponens.Items.SubInvoices.amount')), 0),
-                    'totalRealisasiOutput'
-                ]
-            ],
-            where: { year: req.query.year },
-            include: [
-                {
-                    model: SubOutput,
-                    attributes: [
-                        'id',
-                        'name',
-                        [
-                            sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('SubOutputs.Komponens.SubKomponens.Items.SubInvoices.amount')), 0),
-                            'totalRealisasiSubOutput'
-                        ]
-                    ],
-                    required: false,
-                    include: [
-                        {
-                            model: Komponen,
-                            attributes: [
-                                'id',
-                                'name',
-                                [
-                                    sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('SubOutputs.Komponens.SubKomponens.Items.SubInvoices.amount')), 0),
-                                    'totalRealisasiKomponen'
-                                ]
-                            ],
-                            required: false,
-                            include: [
-                                {
-                                    model: SubKomponen,
-                                    attributes: [
-                                        'id',
-                                        'name',
-                                        [
-                                            sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('SubOutputs.Komponens.SubKomponens.Items.SubInvoices.amount')), 0),
-                                            'totalRealisasiSubKomponen'
-                                        ]
-                                    ],
-                                    required: false,
-                                    include: [
-                                        {
-                                            model: Item,
-                                            attributes: [
-                                                'id',
-                                                'name',
-                                                [
-                                                    sequelize.fn('COALESCE', sequelize.fn('SUM', sequelize.col('SubOutputs.Komponens.SubKomponens.Items.SubInvoices.amount')), 0),
-                                                    'totalRealisasiItem'
-                                                ]
-                                            ],
-                                            required: false,
-                                            include: [
-                                                {
-                                                    model: SubInvoice,
-                                                    attributes: [], // Hanya join untuk hitung SUM
-                                                    required: false
-                                                }
-                                            ]
-                                        }
-                                    ]
-                                }
-                            ]
-                        }
-                    ]
-                }
-            ],
-            // Grouping berjenjang berdasarkan seluruh ID agar agregasi SUM tepat per level
-            group: [
-                'Output.id',
-                'SubOutputs.id',
-                'SubOutputs.Komponens.id',
-                'SubOutputs.Komponens.SubKomponens.id',
-                'SubOutputs.Komponens.SubKomponens.Items.id'
-            ]
+        const data = await sequelize.transaction(async transaction => {
+            const year = req.query.year;
+            const outputs = await Output.findAll({
+                attributes: ['id', 'name', 'year'],
+                where: { year },
+                include: [{
+                    model: SubOutput, attributes: ['id', 'name'],
+                    include: [{
+                        model: Komponen, attributes: ['id', 'name'],
+                        include: [{
+                            model: SubKomponen, attributes: ['id', 'name'],
+                            include: [{ model: Item, attributes: ['id', 'name'] }]
+                        }]
+                    }]
+                }],
+                transaction
+            });
+            const [amounts] = await sequelize.query(`
+                SELECT expense.ItemId, SUM(expense.amount) AS amount
+                FROM (
+                    SELECT ItemId, amount FROM SubInvoices
+                    UNION ALL
+                    SELECT ItemId, CAST(amount AS SIGNED) * quantity AS amount FROM PersonalCosts
+                ) expense
+                JOIN Items i ON i.id = expense.ItemId
+                JOIN Outputs o ON o.id = i.OutputId
+                WHERE o.year = :year
+                GROUP BY expense.ItemId
+            `, { replacements: { year }, transaction });
+            const totals = new Map(amounts.map(({ ItemId, amount }) => [ItemId, BigInt(amount ?? 0)]));
+            const childKeys = ['SubOutputs', 'Komponens', 'SubKomponens', 'Items'];
+            const totalKeys = ['totalRealisasiOutput', 'totalRealisasiSubOutput',
+                'totalRealisasiKomponen', 'totalRealisasiSubKomponen', 'totalRealisasiItem'];
+            function sum(node, level) {
+                const childKey = childKeys[level];
+                const total = childKey
+                    ? node[childKey].reduce((amount, child) => amount + sum(child, level + 1), 0n)
+                    : totals.get(node.id) ?? 0n;
+                node[totalKeys[level]] = total.toString();
+                return total;
+            }
+            return outputs.map(output => {
+                const node = output.get({ plain: true });
+                sum(node, 0);
+                return node;
+            });
         });
 
         return res.status(200).json({
             success: true,
             message: 'Berhasil mengambil seluruh data realisasi secara berjenjang',
-            data: data
+            data
         });
     } catch (error) {
         console.error(error);

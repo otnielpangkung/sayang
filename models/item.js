@@ -28,6 +28,9 @@ module.exports = (sequelize, DataTypes) => {
     AccountId: DataTypes.INTEGER,
     SubKomponenId: DataTypes.INTEGER,
     amount: DataTypes.BIGINT,
+    volumeFormula: DataTypes.STRING,
+    unitPrice: DataTypes.BIGINT,
+    blockedAmount: DataTypes.BIGINT,
     fundType: DataTypes.STRING,
   }, {
     sequelize,

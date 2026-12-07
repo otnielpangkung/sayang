@@ -28,6 +28,7 @@ module.exports = (sequelize, DataTypes) => {
     DivisionId: DataTypes.INTEGER,
     paymentType: DataTypes.INTEGER,
     isApproved: DataTypes.BOOLEAN,
+    status: { type: DataTypes.STRING(32), allowNull: false, defaultValue: 'pending' },
     payDate: DataTypes.STRING
   }, {
     sequelize,

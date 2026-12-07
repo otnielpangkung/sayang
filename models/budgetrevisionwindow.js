@@ -8,4 +8,4 @@ module.exports = (sequelize, DataTypes) => sequelize.define('BudgetRevisionWindo
     closedBy: DataTypes.INTEGER,
     createdAt: DataTypes.STRING,
     updatedAt: DataTypes.STRING
-});
+}, { timestamps: false });

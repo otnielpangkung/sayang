@@ -41,7 +41,7 @@ for (const line of csv) {
   assert.equal(row.name, match[3].replace(/^"|"$/g, '').replace(/""/g, '"'));
 }
 assert.equal(divisions.length, 6);
-assert.deepEqual([...new Set(users.map(user => user.role))].sort(), ['admin', 'operator', 'staff', 'superAdmin']);
+assert.deepEqual([...new Set(users.map(user => user.role))].sort(), ['kpa', 'operator', 'ppk', 'staff', 'superAdmin']);
 for (const division of divisions) assert.ok(users.some(u => u.role === 'staff' && u.DivisionId === division.id));
 assert.equal(budget.Items.length, 810);
 for (const item of budget.Items) {
@@ -70,11 +70,13 @@ async function checkSeeder() {
   delete process.env.SEED_USER_PASSWORD;
   const inserted = {};
   const transaction = {};
+  const roles = ['superAdmin', 'kpa', 'ppk', 'operator', 'verifikator', 'staff']
+    .map((code, index) => ({ id: index + 1, code }));
   const qi = {
     queryGenerator: { quoteTable: table => '`' + table + '`' },
     sequelize: {
       transaction: async callback => callback(transaction),
-      query: async () => []
+      query: async sql => sql === 'SELECT id, code FROM Roles' ? roles : []
     },
     bulkInsert: async (table, rows, options) => {
       assert.equal(options.transaction, transaction);
@@ -90,7 +92,9 @@ async function checkSeeder() {
       assert.equal(item.fundType, source.fundType);
     }
     for (const user of inserted.Users) {
-      assert.equal(user.password, users.find(row => row.id === user.id).password);
+      const source = users.find(row => row.id === user.id);
+      assert.equal(user.password, source.password);
+      assert.equal(user.roleId, roles.find(row => row.code === source.role).id);
       assert.ok(cekPass('12345', user.password));
     }
     let writes = 0;

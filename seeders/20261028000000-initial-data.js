@@ -29,8 +29,17 @@ module.exports = {
         );
         if (rows.length) throw new Error(`Seed awal membutuhkan tabel ${table} kosong.`);
       }
+      const roles = await queryInterface.sequelize.query('SELECT id, code FROM Roles', {
+        type: Sequelize.QueryTypes.SELECT, transaction
+      });
+      const roleIds = new Map(roles.map(({ id, code }) => [code, id]));
+      const userRecords = users.map(({ role, ...user }) => {
+        const roleId = roleIds.get(role);
+        if (!roleId) throw new Error(`Role seed tidak ditemukan: ${role}`);
+        return { ...user, roleId };
+      });
       const now = new Date();
-      for (const [table, rows] of Object.entries(datasets)) {
+      for (const [table, rows] of Object.entries({ ...datasets, Users: userRecords })) {
         const records = rows.map(row => ({
           ...row,
           createdAt: now,

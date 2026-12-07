@@ -1,6 +1,6 @@
 # Tabel anggaran dan riwayat
 
-Jalankan `npm run db:migrate` sebelum memakai fitur ini. Migrasi baru: `20261031000002-add-budget-revision-history`. Jalankan saat tidak ada proses apply. Semua endpoint berikut memerlukan Bearer token atau access_token, minimum role staff.
+Jalankan `npm run db:migrate` sebelum memakai fitur ini saat tidak ada proses apply. Semua endpoint berikut memerlukan Bearer token atau access_token. Pembacaan anggaran aktif memerlukan izin `budget.read`. Pembacaan riwayat dan anggaran historis memerlukan izin `budgetRevisions.read`.
 
 ## Anggaran aktif
 
