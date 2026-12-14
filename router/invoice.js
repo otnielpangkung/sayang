@@ -22,4 +22,5 @@ router.patch('/:id/approve', requirePermission('invoices.approve'), controller.u
 router.patch('/:id/status', controller.changeStatus);
 router.patch('/:id/pay-date', requirePermission('invoices.setPayDate'), controller.editPayDate);
 
+router.get('/summary', requirePermission('invoices.read'), require('../controller/submissionReport').summary);
 module.exports = router;

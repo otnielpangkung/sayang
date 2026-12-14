@@ -23,4 +23,6 @@ for (const [path, entity] of Object.entries(resources)) {
     router.put('/' + path + '/:id', controller['edit' + entity]);
     router.delete('/' + path + '/:id', controller['delete' + entity]);
 }
+router.get('/items/:id/submissions', requirePermission('invoices.read'), require('../controller/submissionReport').byItem);
+router.get('/budget-report', require('../controller/submissionReport').budgetReport);
 module.exports = router;
